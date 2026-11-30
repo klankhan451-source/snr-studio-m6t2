@@ -70,6 +70,13 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--sage-d);margin:
   #actionBar .ab-print{background:#FFD166;color:#14213D}
 }
 @media print{#actionBar{display:none !important}}
+/* C1 fix: when printing from the app document itself, ONLY the composed
+   book (#printRoot) may print — never the studio UI. (The primary export
+   path is the standalone book document; this is the popup-blocked fallback.) */
+@media print{
+  body>*:not(#printRoot){display:none !important}
+  #printRoot{display:block !important}
+}
 /* ---------- compact header/panel on phones so Quick Start fits screen 1 ---------- */
 @media(max-width:760px){
   .site-header{padding:9px 12px 8px}
@@ -102,17 +109,17 @@ input[type=range]{width:100%}
 #printRoot{display:none}
 .sheet{position:relative;margin:0 auto;background:#fff;overflow:hidden;page-break-after:always;break-after:page}
 .pg-inner{position:absolute;inset:0;padding:0.65in 0.6in 0.8in;display:flex;flex-direction:column}
-.pg-foot{position:absolute;left:0.6in;right:0.6in;bottom:0.32in;display:flex;justify-content:space-between;font-size:10.5pt;color:#8a8578;border-top:1px solid #e3ddcc;padding-top:6px}
+.pg-foot{position:absolute;left:0.6in;right:0.6in;bottom:0.32in;display:flex;justify-content:space-between;font-size:12pt;color:#8a8578;border-top:1px solid #e3ddcc;padding-top:6px}
 .pg-kicker{font-size:12pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
 .pg-title{font-family:Georgia,serif;font-size:calc(var(--bfs,24pt) * 1.35);line-height:1.15;margin:4px 0 6px;color:var(--sage-d)}
 .pg-sub{font-size:var(--bfs,24pt);line-height:1.35;color:#3c4a43;margin:0}
-.fact{margin-top:auto;background:#f7f1de;border:1.5px solid #e0d3a8;border-radius:10px;padding:10px 14px;font-size:calc(var(--bfs,24pt) * .72);line-height:1.32}
+.fact{margin-top:auto;background:#f7f1de;border:1.5px solid #e0d3a8;border-radius:10px;padding:10px 14px;font-size:calc(var(--bfs,24pt) * .85);line-height:1.32}
 .fact b{color:#8a6d1c}
 .ws-grid,.ns-grid{border-collapse:collapse;margin:10px auto}
 .ws-grid td,.ns-grid td{border:1.6px solid #9db3a6;text-align:center;font-weight:700;color:#1B2E26}
 .ws-grid td{width:var(--cell,calc(var(--bfs,24pt) * 1.35));height:var(--cell,calc(var(--bfs,24pt) * 1.35));font-size:calc(var(--cell,30pt) * .72)}
 .ns-grid td{width:calc(var(--cell,30pt) * .85);height:var(--cell,calc(var(--bfs,24pt) * 1.3));font-size:calc(var(--cell,30pt) * .7)}
-.word-bank{columns:2;column-gap:20px;font-size:calc(var(--bfs,24pt) * .78);line-height:1.45;margin:8px auto 0;max-width:96%}
+.word-bank{columns:2;column-gap:20px;font-size:calc(var(--bfs,24pt) * .82);line-height:1.45;margin:8px auto 0;max-width:96%}
 .word-bank div{break-inside:avoid;white-space:nowrap}
 .word-bank.ns-bank div{white-space:normal}
 .sdk{border-collapse:collapse;margin:8px auto}
@@ -139,8 +146,8 @@ input[type=range]{width:100%}
 .scr-clue{text-align:center;font-size:calc(var(--bfs,24pt) * .85);color:#3c4a43;margin:0}
 .match-cols{display:flex;gap:5%;margin-top:8px}
 .match-col{flex:1}
-.match-item{display:flex;align-items:center;gap:12px;border:1.8px solid #c9d4c9;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:calc(var(--bfs,24pt) * .8);font-weight:700}
-.match-item .mk{width:calc(var(--bfs,24pt) * 2.05);height:calc(var(--bfs,24pt) * 2.05);flex:0 0 auto}
+.match-item{display:flex;align-items:center;gap:12px;border:1.8px solid #c9d4c9;border-radius:12px;padding:calc(8px * var(--msc,1)) 12px;margin-bottom:calc(10px * var(--msc,1));font-size:calc(var(--bfs,24pt) * .8);font-weight:700}
+.match-item .mk{width:calc(var(--bfs,24pt) * 2.05 * var(--msc,1));height:calc(var(--bfs,24pt) * 2.05 * var(--msc,1));flex:0 0 auto}
 .match-line{margin-left:auto;border-bottom:2.5px solid #9db3a6;width:2.4em;height:1em;text-align:center}
 .match-item .ltr{margin-left:auto;font-size:calc(var(--bfs,24pt) * .95);color:var(--terra);font-weight:800}
 .maze-box{text-align:center;margin-top:6px}
@@ -337,7 +344,7 @@ function freshFirst(r,items,keyFn,ctx,n){ /* hard de-dup: if at least n items ha
   return fresh.length>=n?fresh:ordered}
 function keysClash(a,b){for(const x of a)for(const y of b)if(subjConflict(x,y))return true;return false}
 function sample(r,arr,n){return shuffle(r,arr).slice(0,n)}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2800)}
+function toast(msg,ms){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,ms||2800)}
 function downloadURI(uri,name){const a=document.createElement("a");a.href=uri;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 
 /* ================= settings ================= */
@@ -355,7 +362,7 @@ fifties:{label:"1950s",name:"The Fabulous Fifties",
  words:["JUKEBOX","DINER","SODA","POODLE","SKIRT","VINYL","DRIVEIN","SADDLE","MALT","SWING","ROCKER","BOPPER","TELEVISION","TRANSISTOR","HULA","HOOP","CHECKERS","CABINET","PROM","CARNIVAL","RECORD","DANCER","PICNIC","TRAIN","GARDEN","BAKERY","DOOWOP","SOCKHOP","CADILLAC","CORVETTE","JITTERBUG","POMPADOUR","DUCKTAIL","GREASER","LINDYHOP","BEBOP","BOOGIE","FATS","BLUEBERRY","LUCILLE","BUDDYHOLLY","CHUCKBERRY","DANCE","JIVE"],
  clues:{JUKEBOX:"It played your song for a nickel",DINER:"Coffee and pie at the counter",SODA:"Fizzy fountain drink",POODLE:"Curly-coated dog on a skirt",SKIRT:"It swirled on the dance floor",VINYL:"Records were made of it",DRIVEIN:"Movies watched from the car",SADDLE:"Two-tone shoes named for a horse seat",MALT:"Thick diner milkshake",SWING:"Big-band dance music",ROCKER:"A chair that gently rocks",BOPPER:"A sock-hop teenager",TELEVISION:"The new box in the living room",TRANSISTOR:"Pocket radios ran on it",HULA:"You spin it around your hips",HOOP:"A ring you twirl and spin",CHECKERS:"Red and black board game",CABINET:"Kitchen cupboard with doors",PROM:"The big school dance",CARNIVAL:"Fairground of rides and games",RECORD:"It spun on the turntable",DANCER:"They twirled at the sock hop",PICNIC:"A blanket lunch outdoors",TRAIN:"It ran on rails",GARDEN:"Where the tomatoes grew",BAKERY:"Fresh bread every morning",DOOWOP:"Harmony singing on the street corner",SOCKHOP:"A school dance in your socks",CADILLAC:"The big car with the big fins",CORVETTE:"Chevrolet's speedy two-seater",JITTERBUG:"A wild swing dance",POMPADOUR:"Swept-up hairstyle of the decade",DUCKTAIL:"Slicked-back hair with a tail",GREASER:"Leather-jacket rebel of the fifties",LINDYHOP:"A joyful swing dance",BEBOP:"Fast jazz of the clubs",BOOGIE:"Dance to the rhythm",FATS:"Domino, the New Orleans piano star",BLUEBERRY:"A sweet purple fruit in a famous song",LUCILLE:"B.B. King's beloved guitar",BUDDYHOLLY:"Glasses-wearing rock star",CHUCKBERRY:"Johnny B. Goode's singer",DANCE:"Move to the music",JIVE:"Swing-era dance talk"},
  cross:[["ELVIS","The King of Rock and Roll"],["JUKEBOX","It played your song for a nickel"],["DINER","Coffee and pie at the counter"],["POODLE","____ skirt, a dance-hall favourite"],["VINYL","Records were made of it"],["HOOP","Hula ____, the 1958 craze"],["SODA","____ fountain treats"],["DRIVEIN","Movies watched from the car (2 words)"],["MARILYN","Blonde star of 'Some Like It Hot'"],["CHECKERS","Red and black board game"],["MALT","Thick diner milkshake"],["PROM","The big school dance"],["SINATRA","Ol' Blue Eyes himself"],["PEANUTS","Charlie Brown's comic strip"],["BELAIR","The classic 1950s Chevy"],["EVEREST","The world's tallest mountain"],["LAIKA","First dog in space"],["DISNEY","He built a famous theme park"],["EISENHOWER","President through most of the decade"],["NIXON","Eisenhower's vice-president"],["CASTRO","He took power in Cuba in 1959"],["KOREA","War on the peninsula, 1950–53"],["SUEZ","Canal crisis of 1956"],["POLIO","Salk's vaccine beat it"],["VACCINE","Salk's 1955 gift to children"],["BRANDO","Marlon, the Wild One star"]],
- trivia:[["Who was known as the King of Rock and Roll?","Elvis Presley"],["In 1958, what toy ring did everyone spin around their hips?","The Hula Hoop"],["What was the name of the first satellite, launched in 1957?","Sputnik 1"],["Which actress starred in 'Gentlemen Prefer Blondes' (1953)?","Marilyn Monroe"],["In the 1950s, what did a 'drive-in' let you watch from your car?","A movie"],["Who became Queen of England in 1952?","Queen Elizabeth II"],["What creamy treat did a 'soda jerk' serve at the drugstore counter?","A malted milkshake (or ice-cream soda)"],["Which TV couple lived at 328 Chauncey Street in Brooklyn?","Ralph and Alice Kramden (The Honeymooners)"],["What new living-room appliance became the centre of family evenings in the 1950s?","The television"],["Which baseball great wore number 7 for the Yankees?","Mickey Mantle"],["What style of skirt, often with a poodle on it, did teenage girls wear?","A poodle skirt"],["In 1955, which theme park opened in California?","Disneyland"],["Which cowboy's horse was named Trigger?","Roy Rogers"],["In 1954, which actress married baseball star Joe DiMaggio?","Marilyn Monroe"],["What was the name of the first dog in space, in 1957?","Laika"],["What did teenagers drop into the jukebox to hear their song?","A coin (a nickel)"],["Which 1956 film starred Charlton Heston as Moses?","The Ten Commandments"],["Which shiny-finned car became the symbol of the decade?","The Chevrolet Bel Air"],["In 1950, which comic strip about a round-headed boy first appeared?","Peanuts"],["What was the first American satellite, launched in 1958?","Explorer 1"],["Who recorded 'Rock Around the Clock' with his Comets?","Bill Haley"],["What did children collect and trade with players' pictures?","Baseball cards"],["Which singer was called 'Old Blue Eyes'?","Frank Sinatra"],["Which 1957 film featured Elvis as a prisoner who becomes a star?","Jailhouse Rock"],["What was the name of the first commercial jet airliner, in service from 1952?","The de Havilland Comet"],["Which 1955 James Dean film featured a famous knife fight?","Rebel Without a Cause"],["Which singer's 1958 hit 'Volare' topped the charts?","Dean Martin"],["What was the first fast-food hamburger chain's famous golden arches?","McDonald's"],["Which 1954 novel featured a pig named Wilbur?","Charlotte's Web"],["Which 1959 doll became the best-selling toy of the decade?","Barbie"],["Which 1958 song told the story of a 'Purple People Eater'?","The Purple People Eater"]],
+ trivia:[["Who was known as the King of Rock and Roll?","Elvis Presley"],["In 1958, what toy ring did everyone spin around their hips?","The Hula Hoop"],["What was the name of the first satellite, launched in 1957?","Sputnik 1"],["Which actress starred in 'Gentlemen Prefer Blondes' (1953)?","Marilyn Monroe"],["In the 1950s, what did a 'drive-in' let you watch from your car?","A movie"],["Who became Queen of England in 1952?","Queen Elizabeth II"],["What creamy treat did a 'soda jerk' serve at the drugstore counter?","A malted milkshake (or ice-cream soda)"],["Which TV couple lived at 328 Chauncey Street in Brooklyn?","Ralph and Alice Kramden (The Honeymooners)"],["What new living-room appliance became the centre of family evenings in the 1950s?","The television"],["Which baseball great wore number 7 for the Yankees?","Mickey Mantle"],["What style of skirt, often with a poodle on it, did teenage girls wear?","A poodle skirt"],["In 1955, which theme park opened in California?","Disneyland"],["Which cowboy's horse was named Trigger?","Roy Rogers"],["In 1954, which actress married baseball star Joe DiMaggio?","Marilyn Monroe"],["What was the name of the first dog in space, in 1957?","Laika"],["What did teenagers drop into the jukebox to hear their song?","A coin (a nickel)"],["Which 1956 film starred Charlton Heston as Moses?","The Ten Commandments"],["Which shiny-finned car became the symbol of the decade?","The Chevrolet Bel Air"],["In 1950, which comic strip about a round-headed boy first appeared?","Peanuts"],["What was the first American satellite, launched in 1958?","Explorer 1"],["Who recorded 'Rock Around the Clock' with his Comets?","Bill Haley"],["What did children collect and trade with players' pictures?","Baseball cards"],["Which singer was called 'Old Blue Eyes'?","Frank Sinatra"],["Which 1957 film featured Elvis as a prisoner who becomes a star?","Jailhouse Rock"],["What was the name of the first commercial jet airliner, in service from 1952?","The de Havilland Comet"],["Which 1955 James Dean film featured a famous knife fight?","Rebel Without a Cause"],["Which singer's 1958 hit 'Volare' topped the charts?","Domenico Modugno"],["What was the first fast-food hamburger chain's famous golden arches?","McDonald's"],["Which 1952 novel featured a pig named Wilbur?","Charlotte's Web"],["Which 1959 doll became the best-selling toy of the decade?","Barbie"],["Which 1958 song told the story of a 'Purple People Eater'?","The Purple People Eater"]],
  phrases:[["A stitch in time","saves nine"],["Don't count your chickens","before they hatch"],["Rock around","the clock tonight"],["See you later","alligator"],["Love and marriage go together","like a horse and carriage"],["Home is where","the heart is"],["Waste not","want not"],["A penny saved","is a penny earned"],["See you in the funny","papers"],["In the nick","of time"],["A blessing","in disguise"],["Don't put all your eggs","in one basket"],["The early bird","catches the worm"],["Actions speak louder","than words"],["Better late","than never"],["Easy come","easy go"],["Que sera, sera","whatever will be, will be"],["Shake, rattle and","roll"],["All shook","up"],["Great balls of","fire"]],
  facts:["In 1950, a brand-new car cost about $1,500 — and gasoline was just 27 cents a gallon.","The first colour television broadcasts began in the early 1950s; many families still watched in black and white.","A loaf of bread cost about 14 cents in 1950.","The hula hoop sold over 25 million units in its first four months in 1958.","Diners often had a jukebox selector right at every table.","In 1953, the first issue of a famous TV guide cost 15 cents.","Drive-in theatres could hold hundreds of cars, each with its own speaker on a pole.","The average new house in 1950 cost about $8,450.","Milk was still delivered to many doorsteps in glass bottles in the 1950s.","In 1956, Elvis Presley appeared on television so often that year he was nicknamed 'Elvis the Pelvis'.","The McDonald brothers opened their first stand in 1940 in California; Ray Kroc's first franchise followed in Des Plaines in 1955.","In 1959, Alaska and Hawaii became the 49th and 50th states.","The first Barbie doll appeared in 1959, wearing a black-and-white striped swimsuit.","Frisbees first flew in 1957, sold under the name Pluto Platters.","Rock and roll topped the charts — Chuck Berry, Buddy Holly and Little Richard led the way.","In 1950, the Diners Club card became the first modern credit card.","The first colour television sets went on sale in 1954 — at nearly $1,000 each.","Sunday drives were a family ritual, and the car radio was the entertainment.","In 1957, a brand-new car cost about $2,100, and a house about $12,000.","Families gathered around the radio for evening shows before television took over.","In 1954, the first Burger King restaurant opened in Miami, Florida.","Children saved their pennies for the ice-cream truck on summer afternoons.","In 1952, Mr. Potato Head became the first toy advertised on television.","The polio vaccine, developed by Dr. Jonas Salk, was declared safe in 1955.","In 1956, the first transatlantic telephone cable carried calls across the ocean.","Sock hops got their name because dancers took off their shoes to protect the gym floor.","In 1958, the modern LEGO brick design was patented in Denmark.","The Ed Sullivan Show introduced new stars to living rooms every Sunday night.","In 1953, Edmund Hillary and Tenzing Norgay first stood on top of Mount Everest.","In 1957, 'American Bandstand' went national, and teenagers rushed home to watch.","The first Toyota cars arrived in America in 1957.","In 1959, the very first Grammy Awards were held in Los Angeles.","Telephone party lines were shared with the neighbours, so calls were kept short.","When Disneyland opened in 1955, adult admission cost about one dollar.","Roller rinks and drive-in movies were favourite Saturday-night outings.","In 1951, the first transcontinental television broadcast crossed America.","The 1952 polio epidemic was one of the worst in American history.","In 1953, the first Chevrolet Corvette rolled off the line.","In 1955, the first edition of the Guinness Book of Records was published.","In 1956, the first hard disk drive, the IBM 305 RAMAC, stored 5 megabytes.","In 1957, the Brooklyn Dodgers played their last game in Brooklyn before moving to Los Angeles.","In 1958, NASA was founded to lead America's space programme.","In 1959, the St. Lawrence Seaway opened, linking the Great Lakes to the Atlantic.","In 1950, most homes had only one telephone — usually in the hallway.","In 1958, the first jet airliner crossed the Atlantic non-stop.","In 1956, the first container ship set sail.","In 1959, the first microchip was patented."],
  prompts:["Describe your favourite meal that your mother or grandmother used to make. What made it special?","Tell about the first television you ever saw. Whose house was it at, and what did you watch?","What was your favourite song to dance to when you were young? Who did you dance with?","Describe the car your family had — or the one you dreamed of having.","What did a Saturday afternoon look like when you were twelve years old?","Tell about a favourite teacher and something kind they did.","What was the best treat you could buy with a nickel or a dime?","Describe the street or neighbourhood you grew up on. Who lived next door?","Tell about your first job, or the chores you did to earn pocket money.","Describe a favourite holiday tradition in your family. Who started it?","What games did you play outside until the street lights came on?","Tell about a time you got in a little trouble as a child. What happened?","Describe the kitchen in the home you grew up in. What was cooked there?","What was the nicest present you ever received as a child?","Tell about a neighbour everyone on the street knew well.","Describe a trip to the seaside, the lake or the countryside that you still remember."],
@@ -365,23 +372,23 @@ sixties:{label:"1960s",name:"The Swinging Sixties",
  clues:{BEATLES:"Fab Four from Liverpool",TWIST:"Chubby Checker's dance",MOON:"Apollo 11 landed here in 1969",ROCKET:"It carried men to the Moon",GUITAR:"Hendrix played a famous one",FLOWER:"It stood for peace and love",PEACE:"Flower-power symbol word",MINISKIRT:"The decade's fashion shock",BEATNIK:"Beret-wearing cool cat",SCOOTER:"Two-wheeled city runabout",VINYL:"Records were made of it",SURFING:"Riding waves on a board",MOTOWN:"Detroit record label of soul",BEEHIVE:"Tall 1960s hairstyle",GO:"The green-light word",CARNABY:"London's swinging fashion street",MOD:"Sharp-dressed sixties style",JAZZ:"Improvised music with soul",BANJO:"Five-string folk instrument",HARMONICA:"Pocket mouth organ",POPART:"Warhol's colourful art style",TIEDYE:"Rainbow-swirled shirt style",DREAM:"Dr. King's famous one",ORBIT:"A path around the Earth",STAMPS:"Green ones were traded for gifts",BONANZA:"The Cartwrights' TV western",LIVERPOOL:"Home of the Fab Four",RINGO:"The Beatles' drummer",HIPPIE:"Flower child of the sixties",GROOVY:"The coolest word of the decade",PSYCHEDELIC:"Mind-bending colours and swirls",APOLLO:"NASA's Moon programme",GEMINI:"NASA's two-man space capsule",MERCURY:"America's first space programme",HOUSTON:"Mission Control's home city",KENNEDY:"The young president of 1961",JACKIE:"The First Lady in the pillbox hat",CAMELOT:"The Kennedys' shining era",ABBEYROAD:"The Beatles' famous crossing",SUNSHINE:"Let it in, said the musical Hair",MOONLIGHT:"It serenaded the sixties nights",SPLASHDOWN:"The astronauts' ocean landing",BEAT:"The rhythm of the music",SOUL:"Motown's feeling"},
  cross:[["BEATLES","Fab Four from Liverpool"],["TWIST","Chubby Checker's dance"],["MOON","Apollo 11 landed here in 1969"],["MOTOWN","Detroit record label of soul"],["BEEHIVE","Tall 1960s hairstyle"],["SURF","____ music from California beaches"],["PEACE","Flower-power symbol word"],["GUITAR","Hendrix played a famous one"],["ROCKET","It carried men to the Moon"],["MINI","____ skirt, the decade's fashion shock"],["WOODSTOCK","Famous 1969 music festival"],["ARMSTRONG","First man on the Moon"],["WARHOL","Pop artist of the soup cans"],["SHEPARD","First American in space"],["FLINTSTONE","The Bedrock cartoon family"],["KING","He had a famous dream"],["QUANT","Designer of the miniskirt"],["GLENN","He orbited the Earth in 1962"],["VIETNAM","War in Southeast Asia"],["BERLIN","Wall went up there in 1961"],["HAVANA","Capital of Cuba"],["DALLAS","City of the 1963 tragedy"],["SELMA","March town of 1965"],["MEMPHIS","Home of the Memphis Sound"],["WATTS","Los Angeles neighbourhood, 1965"],["OSWALD","The man accused in Dallas"]],
  trivia:[["Which band was known as the Fab Four?","The Beatles"],["Who was the first man to walk on the Moon, in 1969?","Neil Armstrong"],["What dance did Chubby Checker make famous?","The Twist"],["Which 1969 festival drew half a million music fans to a New York farm?","Woodstock"],["Who sang 'Respect' in 1967?","Aretha Franklin"],["What was the tall, teased hairstyle of the decade called?","The beehive"],["Which car, introduced in 1964, became an American icon?","The Ford Mustang"],["What did 'flower power' protesters put in soldiers' rifle barrels?","Flowers"],["Who was the first woman in space, in 1963?","Valentina Tereshkova"],["Which British model became the face of the miniskirt era?","Twiggy"],["What TV show featured the starship Enterprise?","Star Trek"],["In 1967, which film featured Dustin Hoffman and a famous older neighbour?","The Graduate"],["Which Apollo mission first carried men around the Moon, in 1968?","Apollo 8"],["Who painted Campbell's soup cans into pop-art fame?","Andy Warhol"],["Which singer was called the Queen of Soul?","Aretha Franklin"],["What toy let children draw pictures with two silver knobs?","The Etch A Sketch"],["Which group sang 'I Want to Hold Your Hand'?","The Beatles"],["Who gave the famous 'I Have a Dream' speech in 1963?","Dr. Martin Luther King Jr."],["Which cartoon family lived in the Stone Age town of Bedrock?","The Flintstones"],["Which doll's boyfriend, introduced in 1961, was named Ken?","Barbie"],["Who was the first American in space, in 1961?","Alan Shepard"],["Which TV western featured the Cartwright family on the Ponderosa?","Bonanza"],["Which 1960 film featured a scary shower scene at the Bates Motel?","Psycho"],["In which city was President Kennedy assassinated in 1963?","Dallas"],["Which 1961 event saw a wall go up in a divided German city?","The Berlin Wall"],["What was the name of the 1965 march from Selma to Montgomery?","The Selma march"],["Which city was the home of Stax Records and the 'Memphis Sound'?","Memphis"],["In which country did the Bay of Pigs landing take place in 1961?","Cuba"],["Which 1968 event saw students and workers take to the streets of Paris?","The Paris protests"],["Which 1969 film featured a cross-country motorcycle trip?","Easy Rider"],["Which 1964 law banned segregation in public places?","The Civil Rights Act"]],
- phrases:[["All you need is","love"],["And that's the way","it is (Walter Cronkite)"],["One small step for a man","one giant leap for mankind"],["Goodnight, John-Boy","Goodnight, Mary Ellen"],["Sock it","to me"],["Here comes the","judge"],["Flower power","peace and love"],["Make love, not","war"],["We shall","overcome"],["Let the sunshine","in (from Hair)"],["Born to","be wild"],["I got you","babe (Sonny & Cher)"],["Stand by","me (Ben E. King)"],["Good","vibrations (The Beach Boys)"],["Sugar","sugar (The Archies)"],["Leaving on a","jet plane"],["Blowin' in","the wind (Bob Dylan)"],["The times they are","a-changin' (Bob Dylan)"],["A hard day's","night (The Beatles)"],["Lucy in the sky","with diamonds (The Beatles)"]],
- facts:["The first man walked on the Moon on July 20, 1969 — about 600 million people watched on television.","A gallon of gasoline cost about 31 cents in 1960.","The Beatles first appeared on American television in February 1964, watched by 73 million people.","The first Walmart store opened in 1962 in Rogers, Arkansas.","In 1963, a first-class stamp cost just 5 cents.","The lava lamp was invented in 1963 and became a bedroom favourite.","The Ford Mustang launched in 1964 and took 22,000 orders on its very first day.","Instant coffee and Tang — the astronauts' drink — were 1960s kitchen staples.","The first handheld calculators appeared in the early 1970s.","Barbie's friend Ken was introduced in 1961.","The first James Bond film, Dr. No, arrived in 1962.","In 1966, Star Trek boldly went on television for the first time.","The first Super Bowl was played in January 1967.","In 1965, The Sound of Music charmed cinema audiences everywhere.","The first cash machine (ATM) opened in London in 1967.","Colour television became common in family homes by the late 1960s.","The Beatles played their final ticketed concert in 1966 — their last performance was a surprise rooftop show in January 1969.","Miniskirts, go-go boots and bold patterns filled the high streets.","In 1961, Yuri Gagarin became the first person in space.","The first Target and Kmart stores opened in 1962.","In 1964, a brand-new Ford Mustang cost about $2,368.","Cassette tapes arrived in the mid-1960s and slowly replaced reel-to-reel tapes.","In 1967, the first heart transplant was performed in South Africa.","ZIP codes were introduced by the US Post Office in 1963.","In 1969, the first message was sent over ARPANET, the grandfather of the internet.","Tie-dye shirts were made at home with rubber bands and buckets of dye.","In 1960, Kennedy and Nixon met in the first televised presidential debate.","The Etch A Sketch (1960) and the Easy-Bake Oven (1963) were favourite toys.","In 1968, the first Big Mac sold for about 45 cents.","The Beatles' mop-top haircuts were copied by schoolboys everywhere.","In 1962, John Glenn became the first American to orbit the Earth.","Households saved Green Stamps from the grocery store and traded them for gifts.","In 1967, Rolling Stone magazine published its very first issue.","Tickets to the first Super Bowl cost about twelve dollars.","In 1969, Sesame Street taught its first letters to television audiences everywhere.","In 1960, the first laser was built in California.","In 1961, the Peace Corps was founded by President Kennedy.","In 1962, the first transatlantic television pictures were sent by satellite.","In 1963, the first push-button telephones were introduced.","In 1963, the first Doctor Who episode aired on the BBC.","In 1964, the Civil Rights Act was signed into law.","In 1964, the first buffalo wings were served in Buffalo, New York.","In 1965, the first American walked in space — Edward White floated for 23 minutes.","In 1966, England won the World Cup at Wembley.","In 1968, the first Legoland park opened in Denmark.","In 1968, the first 911 emergency call was made in Alabama.","In 1969, the Concorde made its first flight."],
+ phrases:[["All you need is","love"],["And that's the way","it is (Walter Cronkite)"],["One small step for a man","one giant leap for mankind"],["Sock it","to me"],["Here comes the","judge"],["Flower power","peace and love"],["Make love, not","war"],["We shall","overcome"],["Let the sunshine","in (from Hair)"],["Born to","be wild"],["I got you","babe (Sonny & Cher)"],["Stand by","me (Ben E. King)"],["Good","vibrations (The Beach Boys)"],["Sugar","sugar (The Archies)"],["Leaving on a","jet plane"],["Blowin' in","the wind (Bob Dylan)"],["The times they are","a-changin' (Bob Dylan)"],["A hard day's","night (The Beatles)"],["Lucy in the sky","with diamonds (The Beatles)"]],
+ facts:["The first man walked on the Moon on July 20, 1969 — about 600 million people watched on television.","A gallon of gasoline cost about 31 cents in 1960.","The Beatles first appeared on American television in February 1964, watched by 73 million people.","The first Walmart store opened in 1962 in Rogers, Arkansas.","In 1963, a first-class stamp cost just 5 cents.","The lava lamp was invented in 1963 and became a bedroom favourite.","The Ford Mustang launched in 1964 and took 22,000 orders on its very first day.","Instant coffee and Tang — the astronauts' drink — were 1960s kitchen staples.","Barbie's friend Ken was introduced in 1961.","The first James Bond film, Dr. No, arrived in 1962.","In 1966, Star Trek boldly went on television for the first time.","The first Super Bowl was played in January 1967.","In 1965, The Sound of Music charmed cinema audiences everywhere.","The first cash machine (ATM) opened in London in 1967.","Colour television became common in family homes by the late 1960s.","The Beatles played their final ticketed concert in 1966 — their last performance was a surprise rooftop show in January 1969.","Miniskirts, go-go boots and bold patterns filled the high streets.","In 1961, Yuri Gagarin became the first person in space.","The first Target and Kmart stores opened in 1962.","In 1964, a brand-new Ford Mustang cost about $2,368.","Cassette tapes arrived in the mid-1960s and slowly replaced reel-to-reel tapes.","In 1967, the first heart transplant was performed in South Africa.","ZIP codes were introduced by the US Post Office in 1963.","In 1969, the first message was sent over ARPANET, the grandfather of the internet.","Tie-dye shirts were made at home with rubber bands and buckets of dye.","In 1960, Kennedy and Nixon met in the first televised presidential debate.","The Etch A Sketch (1960) and the Easy-Bake Oven (1963) were favourite toys.","In 1968, the first Big Mac sold for about 45 cents.","The Beatles' mop-top haircuts were copied by schoolboys everywhere.","In 1962, John Glenn became the first American to orbit the Earth.","Households saved Green Stamps from the grocery store and traded them for gifts.","In 1967, Rolling Stone magazine published its very first issue.","Tickets to the first Super Bowl cost about twelve dollars.","In 1969, Sesame Street taught its first letters to television audiences everywhere.","In 1960, the first laser was built in California.","In 1961, the Peace Corps was founded by President Kennedy.","In 1962, the first transatlantic television pictures were sent by satellite.","In 1963, the first push-button telephones were introduced.","In 1963, the first Doctor Who episode aired on the BBC.","In 1964, the Civil Rights Act was signed into law.","In 1964, the first buffalo wings were served in Buffalo, New York.","In 1965, the first American walked in space — Edward White floated for 23 minutes.","In 1966, England won the World Cup at Wembley.","In 1968, the first Legoland park opened in Denmark.","In 1968, the first 911 emergency call was made in Alabama.","In 1969, the Concorde made its first flight."],
  prompts:["Where were you when you heard about the Moon landing? Who was with you?","Tell about a favourite Beatles, Motown or sixties song. What does it remind you of?","Describe the fashions you wore as a young adult. Any favourites you wish would come back?","What was your first job, and what did you earn?","Tell about a road trip or holiday you remember from those years.","Describe a favourite television show of the era. Who did you watch it with?","What did a typical family dinner look like at your table?","Tell about the bravest or kindest thing you saw someone do.","Tell about the first record or album you bought with your own money.","Describe a school dance or party you went to. What song was playing?","What did you watch on television on a typical Saturday morning?","Tell about learning to drive, or a car ride you will never forget.","Describe a hairstyle or outfit you loved — and one you would rather forget!","What big news event do you remember hearing about on the radio or TV?","Tell about a best friend or first sweetheart from those years.","Describe the main street of your town as it looked back then."],
  numbers:[["1969","Moon landing"],["1964","Beatles on US TV"],["1962","First Walmart"],["1963","5-cent stamps"],["1961","Ken doll arrives"],["1967","Summer of Love"],["1965","First miniskirt craze"],["1960","31-cent gasoline"],["1961","First man in space"],["1966","Star Trek begins"],["1968","The Big Mac arrives"],["1967","First heart transplant"],["1963","ZIP codes begin"],["1962","John Glenn orbits Earth"],["0031","Gasoline cost 31 cents"],["0005","A first-class stamp cost 5 cents"],["2368","A new Mustang cost $2,368"],["0012","First Super Bowl tickets cost $12"],["0045","The first Big Mac cost 45 cents"],["0090","A new bicycle cost about $90"],["0350","A colour TV cost about $350"],["0001","A new single cost about one dollar"],["0010","A pay-phone call cost 10 cents"],["1200","A new house cost about $12,000"],["0050","A movie ticket cost about 50 cents"],["0075","A record cost 75 cents"],["0025","A quart of milk cost about 25 cents"],["0150","A haircut cost $1.50"],["0200","A new radio cost $20"],["0060","A dozen eggs cost about 60 cents"],["0100","A new pair of shoes cost $10"],["0400","A new washing machine cost $400"],["0080","A new camera cost $80"],["0030","A loaf of bread cost 30 cents"],["1250","A new dress cost $12.50"]]},
 seventies:{label:"1970s",name:"The Groovy Seventies",
  words:["DISCO","BELLBOTTOM","PLATFORM","AFRO","FONDUE","PET","ROCK","ROLLER","SKATE","VINYL","EIGHT","TRACK","MOOD","RING","LAVA","LAMP","SHAG","CARPET","FARRAH","TRAVOLTA","SIMON","QUEEN","SKATES","MIRROR","WATERBED","BEANBAG","ABBA","BEEGEES","GREASE","SANDY","DANNY","KOJAK","FONZIE","BRADY","PONG","ATARI","FEVER","YMCA","VILLAGE","RYDELL","SATURDAY","STAYIN","FUNK","GROOVE"],
  clues:{DISCO:"Saturday Night Fever music",BELLBOTTOM:"Flared trousers",PLATFORM:"Shoes that added inches",AFRO:"Round, natural hairstyle",FONDUE:"Melted-cheese party pot",PET:"Man's best friend",ROCK:"A stone — and a loud music style",ROLLER:"Disco on eight wheels",SKATE:"Glide on wheels or ice",VINYL:"Records were made of it",EIGHT:"Wheels on a roller-disco skater",TRACK:"One song on a tape or album",MOOD:"A ring changed colour with it",RING:"A circle worn on a finger",LAVA:"Glowing lamp goo",LAMP:"It lights the room",SHAG:"Deep-pile carpet style",CARPET:"Soft floor covering",FARRAH:"Feathered-hair poster star",TRAVOLTA:"Star of 'Grease'",SIMON:"Electronic memory game of lights",QUEEN:"Band of 'Bohemian Rhapsody'",SKATES:"Roller-disco footwear",MIRROR:"It covered the disco ball",WATERBED:"The sloshy seventies bed",BEANBAG:"The chair that hugged you back",ABBA:"Swedish pop supergroup",BEEGEES:"Brothers with the falsetto sound",GREASE:"The 1978 film with Danny and Sandy",SANDY:"Grease's leading lady",DANNY:"Grease's leading man",KOJAK:"Lollipop-loving TV detective",FONZIE:"The cool Fonz of Happy Days",BRADY:"The TV family with a maid named Alice",PONG:"The first arcade video game",ATARI:"The home of Pong",FEVER:"Saturday Night's dancing sickness",YMCA:"The Village People's famous letters",VILLAGE:"The People who sang YMCA",RYDELL:"Grease's high school",SATURDAY:"Night Fever's favourite evening",STAYIN:"Alive — the Bee Gees' disco anthem",FUNK:"A deep, danceable groove",GROOVE:"The feel of the music"},
- cross:[["DISCO","Saturday Night Fever music"],["ABBA","Swedish group of 'Dancing Queen'"],["FONDUE","Melted-cheese party pot"],["TRAVOLTA","Star of 'Grease'"],["LAVA","____ lamp, a glowing favourite"],["ROLLER","____ disco on eight wheels"],["PLATFORM","____ shoes added inches"],["BELLBOTTOM","A flared trouser style (2 words)"],["JAWS","1975 shark blockbuster"],["ROCKY","1976 boxing film"],["STARWARS","1977 space saga (2 words)"],["PETROCK","A stone sold as a pet (2 words)"],["ROCKY","1976 boxing film hero"],["QUEEN","Band of 'Bohemian Rhapsody'"],["KOJAK","Lollipop-loving TV detective"],["FONZIE","The Fonz of 'Happy Days'"],["SIMON","Electronic lights-and-sounds game"],["ALIEN","1979 spaceship thriller"],["WATERGATE","The scandal that ended a presidency"],["CARTER","Peanut farmer who became president"],["SAIGON","The city that fell in 1975"],["HOSTAGE","Fifty-two Americans held in Iran"],["CAMPDAVID","Peace talks in Maryland, 1978"],["FORD","He became president without an election"],["NIXON","He resigned in 1974"],["ELVIS","The King died in 1977"]],
+ cross:[["DISCO","Saturday Night Fever music"],["ABBA","Swedish group of 'Dancing Queen'"],["FONDUE","Melted-cheese party pot"],["TRAVOLTA","Star of 'Grease'"],["LAVA","____ lamp, a glowing favourite"],["ROLLER","____ disco on eight wheels"],["PLATFORM","____ shoes added inches"],["BELLBOTTOM","A flared trouser style (2 words)"],["JAWS","1975 shark blockbuster"],["ROCKY","1976 boxing film"],["STARWARS","1977 space saga (2 words)"],["PETROCK","A stone sold as a pet (2 words)"],["QUEEN","Band of 'Bohemian Rhapsody'"],["KOJAK","Lollipop-loving TV detective"],["FONZIE","The Fonz of 'Happy Days'"],["SIMON","Electronic lights-and-sounds game"],["ALIEN","1979 spaceship thriller"],["WATERGATE","The scandal that ended a presidency"],["CARTER","Peanut farmer who became president"],["SAIGON","The city that fell in 1975"],["HOSTAGE","Fifty-two Americans held in Iran"],["CAMPDAVID","Peace talks in Maryland, 1978"],["FORD","He became president without an election"],["NIXON","He resigned in 1974"],["ELVIS","The King died in 1977"]],
  trivia:[["Who played Danny in the film 'Grease' (1978)?","John Travolta"],["Which Swedish group sang 'Dancing Queen'?","ABBA"],["What was the 1975 film about a great white shark?","Jaws"],["Which 1977 film began 'A long time ago in a galaxy far, far away'?","Star Wars"],["What fad 'pet' was simply a smooth stone in a box?","The Pet Rock"],["Which TV family lived in a split-level and had a maid named Alice?","The Brady Bunch"],["What music style filled dance floors with mirror balls?","Disco"],["Which group's falsetto voices made 'Stayin' Alive' a disco anthem?","The Bee Gees"],["Which boxer called himself 'The Greatest'?","Muhammad Ali"],["What did people dip into a pot of melted cheese at parties?","Fondue"],["Which skating pastime boomed at roller discos?","Roller skating"],["What hairstyle did Farrah Fawcett make famous?","Feathered waves"],["Which 1976 film featured a boxer named Rocky Balboa?","Rocky"],["Who sang 'Imagine' in 1971?","John Lennon"],["Which bald TV detective loved lollipops?","Kojak"],["Which electronic game asked players to repeat its lights and sounds?","Simon"],["Which band performed 'Bohemian Rhapsody' in 1975?","Queen"],["What do the letters in 'ABBA' stand for?","The first names of the four members"],["Which TV show featured the Fonz and the Cunningham family?","Happy Days"],["Which gymnast scored the first perfect 10 at the 1976 Olympics?","Nadia Comaneci"],["What home video game used two paddle controllers on the TV?","Pong"],["Which duo sang 'Bridge Over Troubled Water'?","Simon & Garfunkel"],["Which 1979 film featured a stowaway creature on the ship Nostromo?","Alien"],["Who resigned as President of the United States in 1974?","Richard Nixon"],["Which 1972 event in Munich shocked the world?","The Munich Olympics"],["Who became the first woman prime minister of Britain in 1979?","Margaret Thatcher"],["Which 1975 agreement tried to ease Cold War tensions in Europe?","The Helsinki Accords"],["What did the 1973 oil crisis make drivers queue for?","Petrol (gasoline)"],["Which 1979 revolution overthrew the Shah of Iran?","The Iranian Revolution"],["What was the name of the first space station, launched in 1973?","Skylab"],["Which 1971 concert in New York raised money for Bangladesh?","The Concert for Bangladesh"]],
- phrases:[["May the Force","be with you"],["Stayin' alive, stayin' alive","Ah, ha, ha, ha — stayin' alive"],["We will","rock you"],["Book 'em","Danno (Hawaii Five-O)"],["Dyn-o-mite","(Good Times)"],["You talking","to me? (Taxi Driver)"],["Keep on","truckin'"],["Far out","man"],["You are the dancing","queen (ABBA)"],["We are the","champions (Queen)"],["Mamma","mia (ABBA)"],["Take a chance","on me (ABBA)"],["Disco","inferno"],["Born to","run (Bruce Springsteen)"],["Love will keep us","together"],["Is this the real life","is this just fantasy (Queen)"],["Thank you for the","music (ABBA)"],["Waterloo","I was defeated, you won the war (ABBA)"],["Hotel California","such a lovely place (Eagles)"],["Go your own","way (Fleetwood Mac)"]],
- facts:["The first Star Wars film in 1977 cost about $11 million to make — and earned over $775 million.","In 1976, the average movie ticket cost about $2.13.","The Rubik's Cube was invented in 1974 (its fame exploded in 1980).","Microwave ovens became common kitchen items in the 1970s.","The pet rock sold over a million units in just a few months in 1975.","In 1971, the first Starbucks opened in Seattle, selling whole-bean coffee, tea and spices.","The 8-track tape was the car music format of the decade before cassettes took over.","A gallon of gasoline rose from about 36 cents in 1970 to around 86 cents by 1979.","The first mobile phone call was made in 1973 — the handset weighed about 2.5 pounds.","Shag carpet came in harvest gold, avocado green and burnt orange.","In 1972, the video game Pong started the arcade era.","The Sony Walkman arrived in 1979 — music you could carry anywhere.","In 1975, Saturday Night Live began its long television run.","The first Earth Day was celebrated in 1970.","In 1973, the Sydney Opera House opened its famous white sails.","Fondue parties and devilled eggs were the height of home entertaining.","In 1978, the world's first test-tube baby was born in England.","Platform shoes and flared trousers ruled every dance floor.","In 1979, the first Happy Meal was sold at McDonald's.","Disco balls were made of hundreds of tiny mirrors glued onto a sphere.","In 1973, the twin towers of the World Trade Center were completed in New York.","CB radios filled cars and trucks with cheerful 'breaker breaker' chatter.","In 1976, America celebrated its 200th birthday with tall ships and fireworks.","In 1971, the first email was sent between two computers standing side by side.","Mood rings changed colour with the warmth of your finger.","In 1977, the TV series 'Roots' drew one of the largest audiences in history.","The first home VCRs cost as much as a small car.","In 1972, the last Apollo mission visited the Moon.","Roller disco combined two crazes at once: skating rinks and disco lights.","In 1978, the first Garfield comic strip appeared in newspapers.","A brand-new family car cost about $3,500 in 1970.","In 1974, the Bump was the dance everyone was doing at parties.","In 1979, ESPN began broadcasting sports around the clock.","Bean-bag chairs and waterbeds were the furniture of the decade.","In 1970, the first Earth Day clean-ups filled parks and streets.","In 1970, the first jumbo jet, the Boeing 747, carried passengers.","In 1971, the voting age in America was lowered to 18.","In 1972, Atari was founded in California.","In 1973, the Watergate scandal began to unfold.","In 1974, the first barcode was scanned on a pack of chewing gum.","In 1975, the Vietnam War ended with the fall of Saigon.","In 1976, the first Apple computer was built in a garage.","In 1977, the Trans-Alaska oil pipeline opened.","In 1971, the first floppy disk was introduced.","In 1975, the first home computer kit, the Altair 8800, went on sale.","In 1977, the first laser printer was built.","In 1978, the first cellular network trial began in Chicago."],
+ phrases:[["Goodnight, John-Boy","Goodnight, Mary Ellen"],["May the Force","be with you"],["Stayin' alive, stayin' alive","Ah, ha, ha, ha — stayin' alive"],["We will","rock you"],["Book 'em","Danno (Hawaii Five-O)"],["Dyn-o-mite","(Good Times)"],["You talking","to me? (Taxi Driver)"],["Keep on","truckin'"],["Far out","man"],["You are the dancing","queen (ABBA)"],["We are the","champions (Queen)"],["Mamma","mia (ABBA)"],["Take a chance","on me (ABBA)"],["Disco","inferno"],["Born to","run (Bruce Springsteen)"],["Love will keep us","together"],["Is this the real life","is this just fantasy (Queen)"],["Thank you for the","music (ABBA)"],["Waterloo","I was defeated, you won the war (ABBA)"],["Hotel California","such a lovely place (Eagles)"],["Go your own","way (Fleetwood Mac)"]],
+ facts:["The first handheld calculators appeared in the early 1970s.","The first Star Wars film in 1977 cost about $11 million to make — and earned over $775 million.","In 1976, the average movie ticket cost about $2.13.","The Rubik's Cube was invented in 1974 (its fame exploded in 1980).","Microwave ovens became common kitchen items in the 1970s.","The pet rock sold over a million units in just a few months in 1975.","In 1971, the first Starbucks opened in Seattle, selling whole-bean coffee, tea and spices.","The 8-track tape was the car music format of the decade before cassettes took over.","A gallon of gasoline rose from about 36 cents in 1970 to around 86 cents by 1979.","The first mobile phone call was made in 1973 — the handset weighed about 2.5 pounds.","Shag carpet came in harvest gold, avocado green and burnt orange.","In 1972, the video game Pong started the arcade era.","The Sony Walkman arrived in 1979 — music you could carry anywhere.","In 1975, Saturday Night Live began its long television run.","The first Earth Day was celebrated in 1970.","In 1973, the Sydney Opera House opened its famous white sails.","Fondue parties and devilled eggs were the height of home entertaining.","In 1978, the world's first test-tube baby was born in England.","Platform shoes and flared trousers ruled every dance floor.","In 1979, the first Happy Meal was sold at McDonald's.","Disco balls were made of hundreds of tiny mirrors glued onto a sphere.","In 1973, the twin towers of the World Trade Center were completed in New York.","CB radios filled cars and trucks with cheerful 'breaker breaker' chatter.","In 1976, America celebrated its 200th birthday with tall ships and fireworks.","In 1971, the first email was sent between two computers standing side by side.","Mood rings changed colour with the warmth of your finger.","In 1977, the TV series 'Roots' drew one of the largest audiences in history.","The first home VCRs cost as much as a small car.","In 1972, the last Apollo mission visited the Moon.","Roller disco combined two crazes at once: skating rinks and disco lights.","In 1978, the first Garfield comic strip appeared in newspapers.","A brand-new family car cost about $3,500 in 1970.","In 1974, the Bump was the dance everyone was doing at parties.","In 1979, ESPN began broadcasting sports around the clock.","Bean-bag chairs and waterbeds were the furniture of the decade.","In 1970, the first Earth Day clean-ups filled parks and streets.","In 1970, the first jumbo jet, the Boeing 747, carried passengers.","In 1971, the voting age in America was lowered to 18.","In 1972, Atari was founded in California.","In 1973, the Watergate scandal began to unfold.","In 1974, the first barcode was scanned on a pack of chewing gum.","In 1975, the Vietnam War ended with the fall of Saigon.","In 1976, the first Apple computer was built in a garage.","In 1977, the Trans-Alaska oil pipeline opened.","In 1971, the first floppy disk was introduced.","In 1975, the first home computer kit, the Altair 8800, went on sale.","In 1977, the first laser printer was built.","In 1978, the first cellular network trial began in Chicago."],
  prompts:["Tell about a favourite film you saw at the cinema in those years. Who went with you?","Describe a party or dance you remember — the music, the clothes, the food.","What was the first record, tape or concert you ever bought or attended?","Tell about a family holiday or day out that still makes you smile.","Describe your hairstyle in those years. Would you wear it again?","What new gadget or appliance amazed your household when it arrived?","Tell about a friend from those days. What did you get up to together?","Describe the car you drove — or rode in — most often.","Tell about a concert or live show you will never forget.","Describe the television shows your whole family watched together.","What did you drive, ride or walk to work in during those years?","Tell about a wedding you attended — the outfits, the music, the cake.","Describe a favourite meal out — a diner, a drive-in or somewhere fancy.","What was your favourite way to spend a Saturday night?","Tell about a neighbour or workmate who always made you laugh.","Describe a holiday meal at your family's table in those years."],
  numbers:[["1977","Star Wars released"],["1975","Jaws and the Pet Rock"],["1978","Grease the film"],["1973","First mobile call"],["1971","First Starbucks"],["1976","Rocky released"],["1979","86-cent gasoline"],["1974","Rubik's Cube invented"],["1972","Pong starts the arcade era"],["1970","The first Earth Day"],["1979","The Happy Meal arrives"],["1976","America turns 200"],["1978","Garfield comic begins"],["1977","Roots on television"],["0036","Gasoline cost 36 cents in 1970"],["0090","A new bicycle cost about $90"],["0213","A movie ticket cost $2.13 in 1976"],["3500","A new family car cost $3,500 in 1970"],["0100","A Happy Meal cost about $1.00 in 1979"],["0015","A first-class stamp cost 15 cents in 1978"],["0395","A Pet Rock cost $3.95"],["0010","A pay-phone call cost 10 cents"],["0150","A gallon of milk cost about $1.50"],["0600","A new refrigerator cost about $600"],["0030","A loaf of bread cost about 30 cents"],["0075","A record cost 75 cents"],["0025","A cup of coffee cost 25 cents"],["0350","A haircut cost $3.50"],["0200","A new radio cost $20"],["0060","A dozen eggs cost about 60 cents"],["1500","A new pair of jeans cost $15"],["0400","A new washing machine cost $400"],["0080","A new camera cost $80"],["0020","A bus fare cost 20 cents"],["0050","A candy bar cost 50 cents"]]},
 eighties:{label:"1980s",name:"The Totally Eighties",
  words:["ARCADE","PACMAN","WALKMAN","CASSETTE","RUBIK","CUBE","MIXTAPE","BOOMBOX","NEON","SHOULDER","PADS","VIDEO","RENTAL","MTV","SYNTH","POP","HAIRSPRAY","SKATEBOARD","AEROBICS","GHOSTBUSTERS","FROGGER","MOONWALK","SCRUNCHIE","PAGER","SHUTTLE","SEQUINS","MADONNA","THRILLER","JACKSON","PRINCE","WHAM","DURAN","BONJOVI","CYNDI","LAUPER","WHITNEY","BOYGEORGE","SPANDAU","BANANARAMA","TEARS","BONO","POLICE","ROCK","DANCE"],
  clues:{ARCADE:"Where Pac-Man lived",PACMAN:"Arcade hero who ate dots",WALKMAN:"Sony's pocket cassette player",CASSETTE:"Tape you had to rewind",RUBIK:"His cube drove the world mad",CUBE:"Six-sided puzzle shape",MIXTAPE:"A cassette made for someone special",BOOMBOX:"Big portable stereo",NEON:"Bright colour of the decade",SHOULDER:"Pads made them huge in jackets",PADS:"They filled out eighties jackets",VIDEO:"You rented one for the weekend",RENTAL:"Blockbuster's business",MTV:"Channel that played music videos",SYNTH:"Electronic keyboard sound",POP:"Chart music of kings and queens",HAIRSPRAY:"It held the big hair up",SKATEBOARD:"Four wheels and a deck",AEROBICS:"Jane Fonda's workout craze",GHOSTBUSTERS:"Who you gonna call?",FROGGER:"Arcade frog that dodged the traffic",MOONWALK:"Michael Jackson's backwards glide",SCRUNCHIE:"Soft ring that held a ponytail",PAGER:"It beeped when someone called",SHUTTLE:"Columbia was the first one",SEQUINS:"They sparkled on stage outfits",MADONNA:"The Queen of Pop",THRILLER:"Michael Jackson's record-breaking album",JACKSON:"The King of Pop",PRINCE:"Purple Rain's star",WHAM:"George Michael's pop duo",DURAN:"Hungry Like the Wolf band",BONJOVI:"Livin' on a Prayer band",CYNDI:"Girls Just Want to Have Fun singer",LAUPER:"Cyndi's surname",WHITNEY:"I Wanna Dance with Somebody singer",BOYGEORGE:"Culture Club's colourful singer",SPANDAU:"True — the Ballet band",BANANARAMA:"Venus hitmakers",TEARS:"For Fears — Shout!",BONO:"U2's lead singer",POLICE:"Every Breath You Take band",ROCK:"Loud guitar music",DANCE:"Move to the music"},
- cross:[["PACMAN","Arcade hero who ate dots"],["WALKMAN","Sony's pocket cassette player"],["RUBIK","____'s Cube, the puzzle craze"],["MTV","Channel that played music videos"],["BOOMBOX","Big portable stereo"],["MIXTAPE","A cassette made for someone special (2 words)"],["GHOSTBUSTERS","Who you gonna call?"],["MADONNA","Queen of Pop"],["AEROBICS","Jane Fonda's workout craze"],["NEON","Bright colour of the decade"],["BLOCKBUSTER","Video rental giant"],["ET","The friendly alien who phoned home"],["FROGGER","Arcade frog that dodged traffic"],["KARATEKID","Wax on, wax off film (2 words)"],["TOPGUN","1986 fighter-pilot film (2 words)"],["MOONWALK","Michael Jackson's backwards glide"],["ALF","Furry alien from the planet Melmac"],["FERRIS","Bueller's day-off hero (first name)"],["REAGAN","President from 1981 to 1989"],["GORBACHEV","Soviet leader of glasnost"],["FALKLANDS","Islands at war in 1982"],["CHERNOBYL","Nuclear disaster of 1986"],["GRENADA","Caribbean island, 1983 invasion"],["BEIRUT","Lebanese capital in the news"],["LIBYA","North African country, 1986 raids"],["TIANANMEN","Beijing square of 1989"]],
+ cross:[["PACMAN","Arcade hero who ate dots"],["WALKMAN","Sony's pocket cassette player"],["RUBIK","____'s Cube, the puzzle craze"],["MTV","Channel that played music videos"],["BOOMBOX","Big portable stereo"],["MIXTAPE","A cassette made for someone special (2 words)"],["GHOSTBUSTERS","Who you gonna call?"],["MADONNA","Queen of Pop"],["AEROBICS","Jane Fonda's workout craze"],["NEON","Bright colour of the decade"],["BLOCKBUSTER","Video rental giant"],["FROGGER","Arcade frog that dodged traffic"],["KARATEKID","Wax on, wax off film (2 words)"],["TOPGUN","1986 fighter-pilot film (2 words)"],["MOONWALK","Michael Jackson's backwards glide"],["ALF","Furry alien from the planet Melmac"],["FERRIS","Bueller's day-off hero (first name)"],["REAGAN","President from 1981 to 1989"],["GORBACHEV","Soviet leader of glasnost"],["FALKLANDS","Islands at war in 1982"],["CHERNOBYL","Nuclear disaster of 1986"],["GRENADA","Caribbean island, 1983 invasion"],["BEIRUT","Lebanese capital in the news"],["LIBYA","North African country, 1986 raids"],["TIANANMEN","Beijing square of 1989"]],
  trivia:[["Which yellow arcade character munched dots and fruit?","Pac-Man"],["What did MTV play all day when it launched in 1981?","Music videos"],["Which 1984 film asked, 'Who you gonna call?'","Ghostbusters"],["Which puzzle cube drove the world happily mad?","The Rubik's Cube"],["What Sony gadget let you carry your music in your pocket?","The Walkman"],["Which pop star was called the Queen of Pop?","Madonna"],["What did E.T. want to do?","Phone home"],["Which TV detective drove a Ferrari in Hawaii?","Magnum, P.I."],["What home-video format beat Betamax?","VHS"],["Which wedding did millions watch on TV in 1981?","Prince Charles and Lady Diana"],["What fitness craze had everyone in leg warmers?","Aerobics"],["Which band sang 'Sweet Child O' Mine'?","Guns N' Roses"],["Which 1985 film featured a DeLorean time machine?","Back to the Future"],["Which 1982 film's alien visitor loved Reese's Pieces?","E.T. the Extra-Terrestrial"],["What furry alien from Melmac hid in a suburban garage?","ALF"],["Which arcade game featured a frog crossing a busy road?","Frogger"],["Which 1984 film taught everyone to 'wax on, wax off'?","The Karate Kid"],["What covered Michael Jackson's famous single glove?","Sequins"],["Which pastel-suited TV cops worked in Miami?","Crockett and Tubbs (Miami Vice)"],["What toy line featured Optimus Prime?","Transformers"],["Which 1986 film featured Maverick and Goose?","Top Gun"],["What did people carry so others could beep them before mobile phones?","A pager (beeper)"],["Which dance move had Michael Jackson gliding backwards?","The Moonwalk"],["Who was the President of the United States for most of the 1980s?","Ronald Reagan"],["Which Soviet leader introduced glasnost and perestroika?","Mikhail Gorbachev"],["Which 1982 war was fought over islands in the South Atlantic?","The Falklands War"],["What 1986 disaster happened at a nuclear plant in Ukraine?","Chernobyl"],["Which 1984 charity song raised money for famine relief in Ethiopia?","Do They Know It's Christmas?"],["Which 1985 concert played in London and Philadelphia on the same day?","Live Aid"],["What was the name of the first space shuttle disaster, in 1986?","The Challenger disaster"],["Which 1989 event saw students gather in Tiananmen Square?","The Tiananmen Square protests"]],
  phrases:[["Who you gonna","call? Ghostbusters!"],["I'll be","back (The Terminator)"],["E.T. phone","home"],["Greed, for lack of a better word","is good (Wall Street)"],["Nobody puts Baby","in a corner (Dirty Dancing)"],["Where's","the beef?"],["Just say","no"],["Go ahead","make my day"],["Wax on","wax off (The Karate Kid)"],["I'll have what","she's having (When Harry Met Sally)"],["If you build it","he will come (Field of Dreams)"],["Feel the","burn (Jane Fonda)"],["Life moves pretty","fast (Ferris Bueller)"],["Take my breath","away (Top Gun)"],["Time of my","life (Dirty Dancing)"],["Hungry like","the wolf (Duran Duran)"],["Don't stop","believin' (Journey)"],["Sweet dreams","are made of this (Eurythmics)"],["Every breath you","take (The Police)"],["Wake me up","before you go-go (Wham!)"]],
  facts:["MTV launched on August 1, 1981 — the first video shown was 'Video Killed the Radio Star'.","The first CD players went on sale in 1982.","In 1980, the average movie ticket cost about $2.69.","The Rubik's Cube sold over 100 million units between 1980 and 1983.","Video rental stores charged membership fees — and late fees if you kept a film too long.","The first mobile phones of the 1980s cost nearly $4,000.","Pac-Man was the best-selling arcade game of the decade.","In 1985, a gallon of gasoline cost about $1.20.","The Berlin Wall fell on November 9, 1989.","Shoulder pads, big hair and neon leg warmers defined the decade's look.","In 1982, Michael Jackson's Thriller became the best-selling album ever.","The first IBM personal computer went on sale in 1981.","In 1984, the first Apple Macintosh computer was unveiled.","Video shops reminded everyone: 'Be kind, rewind!'","In 1986, The Oprah Winfrey Show went national in America.","The first handheld mobile phone, the Motorola DynaTAC, was approved in 1983 — and went on sale in 1984.","In 1980, CNN launched as the first 24-hour television news channel.","Cabbage Patch Kids and Transformers filled the toy shelves.","In 1983, Chicken McNuggets were sold at McDonald's restaurants across America.","The first typed smiley faces appeared in 1982 — a colon, a dash and a bracket.","In 1989, the Game Boy put video games in everyone's pocket.","Care Bears, My Little Pony and He-Man filled the toy aisles.","In 1981, NASA launched the first space shuttle, Columbia.","'The Cosby Show' was America's top-rated TV show for five years in a row.","In 1984, the first Transformers toys and cartoon arrived together.","Swatch watches turned telling the time into a fashion statement.","In 1986, millions of people joined hands for Hands Across America.","The first disposable cameras arrived in 1986 — you returned the whole camera for prints.","In 1982, the colourful USA Today newspaper first appeared.","Boomboxes were so loud that some cities tried to ban them on buses.","In 1985, the first Blockbuster video store opened in Dallas, Texas.","Hair crimpers, banana clips and scrunchies ruled the school hallways.","In 1983, the final episode of 'M*A*S*H' was watched by over 100 million people.","'Brothers in Arms' by Dire Straits became the first CD to sell a million copies.","In 1987, disposable contact lenses reached the shops for the first time.","By the end of the decade, roller blades were replacing roller skates.","In 1980, John Lennon was shot in New York.","In 1981, the first DeLorean rolled off the line in Northern Ireland.","In 1982, the Falklands War was fought.","In 1983, the first Cabbage Patch Kids craze swept the shops.","In 1984, the Summer Olympics were held in Los Angeles.","In 1985, Live Aid concerts raised money for famine relief.","In 1986, the Challenger space shuttle was lost.","In 1987, the first Simpsons cartoon short aired on television.","In 1982, the first computer virus, Elk Cloner, spread on floppy disks.","In 1984, the first CD-ROM was made.","In 1986, the first Pixar film, Luxo Jr., was shown.","In 1988, the first Internet worm spread across the network."],
@@ -448,9 +455,11 @@ function verifyPlaced(grid,placed){
 }
 function genWordSearch(r,bank,easy,usedW,ctx){
   const size=easy?10:12, n=easy?6:9;
-  const pool=bank.words.filter(w=>w.length<=size);
+  /* dedupe by word: the merged Golden Mix bank repeats a few words (VINYL…) */
+  const seenW=new Set();
+  const pool=bank.words.filter(w=>w.length<=size&&!seenW.has(w.toUpperCase())&&seenW.add(w.toUpperCase()));
   let avail=usedW?pool.filter(w=>!usedW.has(w.toUpperCase())):pool;
-  if(avail.length<n){if(usedW)usedW.clear();avail=pool}
+  if(avail.length<n){if(usedW)usedW.clear();avail=pool;if(ctx)ctx.exhausted.add("words")}
   const ordered=ctx?freshFirst(r,avail,w=>subjKeys(w),ctx,n):shuffle(r,avail);
   const words=[];const takenKeys=[];
   for(const w of ordered){if(words.length>=n)break;const ks=subjKeys(w);
@@ -471,7 +480,7 @@ function genNumberSearch(r,bank,easy,opts){
      places the same digits twice; the label is picked at random per year */
   const byDigits={};for(const [d,lab] of bank.numbers){(byDigits[d]=byDigits[d]||[]).push(lab)}
   let digitPool=Object.keys(byDigits);
-  if(opts.used){const fresh=digitPool.filter(d=>!opts.used.has(d));if(fresh.length>=n)digitPool=fresh;else opts.used.clear()}
+  if(opts.used){const fresh=digitPool.filter(d=>!opts.used.has(d));if(fresh.length>=n)digitPool=fresh;else{opts.used.clear();if(opts.subj)opts.subj.exhausted.add("numbers")}}
   /* least-used subjects first: a year whose labels are all fresh subjects wins;
      within a year, pick the label whose subject is least used (not a random one) */
   if(opts.subj){const cost=d=>Math.min(...byDigits[d].map(l=>subjCost(opts.subj,subjKeys(l))));
@@ -501,9 +510,10 @@ function scrambleWord(r,w){
   return w.split("").reverse().join("");
 }
 function genScramble(r,bank,easy,count,usedW,ctx){
-  const pool=bank.words.filter(w=>w.length>=4&&w.length<=9), want=count||(easy?4:5);
+  const seenS=new Set();
+  const pool=bank.words.filter(w=>w.length>=4&&w.length<=9&&!seenS.has(w.toUpperCase())&&seenS.add(w.toUpperCase())), want=count||(easy?4:5);
   let avail=usedW?pool.filter(w=>!usedW.has(w.toUpperCase())):pool;
-  if(avail.length<want){if(usedW)usedW.clear();avail=pool}
+  if(avail.length<want){if(usedW)usedW.clear();avail=pool;if(ctx)ctx.exhausted.add("words")}
   const ordered=ctx?freshFirst(r,avail,w=>subjKeys(w),ctx,want):shuffle(r,avail);
   const words=[];const takenKeys=[];
   for(const w of ordered){if(words.length>=want)break;const ks=subjKeys(w);
@@ -564,7 +574,8 @@ function genSudoku(r,easy){
 function genCrossword(r,bank,easy,opts){
   opts=opts||{};
   const size=opts.size||(easy?10:12), want=opts.want||(easy?6:8);
-  let entries=shuffle(r,bank.cross.filter(c=>c[0].length>=3&&c[0].length<=size));
+  const seenC=new Set();
+  let entries=shuffle(r,bank.cross.filter(c=>c[0].length>=3&&c[0].length<=size&&!seenC.has(c[0])&&seenC.add(c[0])));
   if(opts.used){const fresh=entries.filter(c=>!opts.used.has(c[0]));if(fresh.length>=5)entries=fresh.concat(entries.filter(c=>opts.used.has(c[0])))}
   const freshOf=w=>!opts.used||!opts.used.has(w);
   const subjFresh=w=>!opts.subj||subjCost(opts.subj,subjKeys(w))===0;
@@ -630,7 +641,9 @@ function genCrossword(r,bank,easy,opts){
     }
   }
   const {grid,placed}=best;
+  const repeated=opts.used?placed.some(p=>opts.used.has(p.word)):false;
   if(opts.used)placed.forEach(p=>opts.used.add(p.word));
+  if(repeated&&opts.subj)opts.subj.exhausted.add("crossword");
   if(opts.subj)placed.forEach(p=>claimKeys(opts.subj,subjKeys(p.word)));
   if(placed.length<4)return null;
   /* integrity: re-extract every word from the grid */
@@ -706,8 +719,17 @@ function genPrompts(r,bank,count,ctx){
   const items=sample(r,bank.prompts,count||3);
   return {type:"prompts",title:"Talk About It",items,lines:2};
 }
-function genMatching(r){
-  const objs=sample(r,OBJECTS,6);
+function genMatching(r,ctx){
+  /* without replacement: the same 6-object set never repeats within a book
+     (924 possible sets, so exhaustion is not realistic — but it is handled) */
+  let objs=null;
+  for(let t=0;t<24&&!objs;t++){
+    const cand=sample(r,OBJECTS,6);
+    if(!ctx||!ctx.usedMatch){objs=cand;break}
+    const key=cand.map(o=>o.name).sort().join("|");
+    if(!ctx.usedMatch.has(key)){ctx.usedMatch.add(key);objs=cand}
+  }
+  if(!objs){objs=sample(r,OBJECTS,6);if(ctx)ctx.exhausted.add("matching")}
   const order=shuffle(r,objs.map((_,i)=>i));
   return {type:"matching",title:"Picture Matching",objs,order};
 }
@@ -722,22 +744,26 @@ const AK_SLOTS=4;
 const AK_COST={wordsearch:2,numbersearch:2,sudoku:2,crossword:3,maze:1,scramble:1,trivia:1,phrases:1,matching:1,prompts:0};
 const MIX_PATTERN=["wordsearch","trivia","sudoku","maze","scramble","crossword","prompts","numbersearch","matching","phrases","wordsearch","sudoku","trivia","maze","crossword","scramble","numbersearch","prompts","phrases","matching"];
 let bookSeq=0;
-function makeCtx(){return{usedQ:new Set(),usedPh:new Set(),usedPr:new Set(),usedW:new Set(),usedC:new Set(),usedN:new Set(),factOrder:null,factIdx:0,usedSubj:new Map(),usedFacts:new Set(),vocab:null}}
+function makeCtx(){return{usedQ:new Set(),usedPh:new Set(),usedPr:new Set(),usedW:new Set(),usedC:new Set(),usedN:new Set(),usedMatch:new Set(),exhausted:new Set(),factOrder:null,factIdx:0,usedSubj:new Map(),usedFacts:new Set(),vocab:null}}
 function nextFact(r,bank,ctx){
   const vocab=ctx.vocab||(ctx.vocab=bankVocab(bank));
   const avail=bank.facts.filter(f=>!ctx.usedFacts.has(f));
   const pool=avail.length?avail:bank.facts;
-  if(!avail.length)ctx.usedFacts.clear();
+  if(!avail.length){ctx.usedFacts.clear();ctx.exhausted.add("facts")}
   const ordered=freshFirst(r,pool,f=>factKeys(f,vocab),ctx,1);
   const f=ordered[0];
   ctx.usedFacts.add(f);
   claimKeys(ctx,factKeys(f,vocab));
   return f;
 }
-function pickUnused(r,pool,used,n,key,ctx,subjKeysFn){
+function pickUnused(r,pool,used,n,key,ctx,subjKeysFn,label){
   const ordered=ctx&&subjKeysFn?freshFirst(r,pool,x=>subjKeysFn(x),ctx,n):shuffle(r,pool);
   let avail=ordered.filter(x=>!used.has(key(x)));
-  if(avail.length<n){used.clear();avail=ordered}
+  if(avail.length<n){used.clear();avail=ordered;if(ctx)ctx.exhausted.add(label||"content")}
+  /* the merged Golden Mix pool can hold the same key twice (e.g. two
+     different "Born to…" phrases from different decades) — dedupe by key
+     so one page never shows the same prompt/answer twice */
+  const seenK=new Set();avail=avail.filter(x=>{const k=key(x);if(seenK.has(k))return false;seenK.add(k);return true});
   const got=avail.slice(0,n);got.forEach(x=>{used.add(key(x));if(ctx&&subjKeysFn)claimKeys(ctx,subjKeysFn(x))});return got;
 }
 function genPage(r,book,type,ctx){
@@ -745,27 +771,32 @@ function genPage(r,book,type,ctx){
   for(let t=0;t<8;t++){
     let p=null;
     try{
-      if(type==="trivia"){const qs=pickUnused(r,bank.trivia,ctx.usedQ,easy?4:5,x=>x[1],ctx,x=>subjKeys(x[1]));p={type,title:"Nostalgia Trivia",items:qs.map(([q,a])=>({q,a}))}}
-      else if(type==="phrases"){const it=pickUnused(r,bank.phrases,ctx.usedPh,easy?4:5,x=>x[0],ctx,x=>subjKeys(x[0]+" "+x[1]));p={type,title:"Finish the Phrase",items:it.map(([s,e])=>({start:s,end:e}))}}
-      else if(type==="prompts"){const it=pickUnused(r,bank.prompts,ctx.usedPr,book.fontPt>=28?2:3,x=>x);
+      if(type==="trivia"){const qs=pickUnused(r,bank.trivia,ctx.usedQ,easy?4:5,x=>x[1],ctx,x=>subjKeys(x[1]),"trivia");p={type,title:"Nostalgia Trivia",items:qs.map(([q,a])=>({q,a}))}}
+      else if(type==="phrases"){const it=pickUnused(r,bank.phrases,ctx.usedPh,easy?4:5,x=>x[0],ctx,x=>subjKeys(x[0]+" "+x[1]),"phrases");p={type,title:"Finish the Phrase",items:it.map(([s,e])=>({start:s,end:e}))}}
+      else if(type==="prompts"){const it=pickUnused(r,bank.prompts,ctx.usedPr,book.fontPt>=28?2:3,x=>x,ctx,null,"prompts");
         let lines=2,compact=false;
         if(book.fontPt>=28){ /* height model (pt): head ~200 + wrapped question lines + write lines + fact ~95 */
           const qLines=cpl=>it.reduce((a,q)=>a+Math.ceil(q.length/cpl),0);
-          let est=200+qLines(34)*40+it.length*14+it.length*3*35+95;
+          let est=200+qLines(34)*40+it.length*14+it.length*3*35+125;
           if(est<=660)lines=3;
-          else{est=200+qLines(34)*40+it.length*14+it.length*2*35+95;
-            if(est>660){compact=true;est=200+qLines(38)*36+it.length*14+it.length*2*35+95}}
+          else{est=200+qLines(34)*40+it.length*14+it.length*2*35+125;
+            if(est>660){compact=true;est=200+qLines(38)*36+it.length*14+it.length*2*35+125}}
         }
         p={type,title:"Talk About It",items:it,lines,compact}}
       else if(type==="numbersearch")p=genNumberSearch(r,bank,easy,Object.assign(book.fontPt>=28?{size:10,count:6}:{}, {used:ctx.usedN,subj:ctx}));
       else if(type==="crossword")p=genCrossword(r,bank,easy,Object.assign(book.fontPt>=28?{size:10,want:6}:{}, {used:ctx.usedC,subj:ctx}));
       else if(type==="scramble")p=genScramble(r,bank,easy,book.fontPt>=28?4:(easy?4:5),ctx.usedW,ctx);
       else if(type==="wordsearch")p=genWordSearch(r,bank,easy,ctx.usedW,ctx);
+      else if(type==="sudoku")p=genSudoku(r,easy); /* M1 fix: genSudoku/genMaze take
+        (r, easy) — the old GENERATORS dispatch passed the bank object as the
+        second argument, so both always ran in easy mode */
+      else if(type==="maze")p=genMaze(r,easy);
+      else if(type==="matching")p=genMatching(r,ctx);
       else p=GENERATORS[type](r,bank,easy);
     }catch(e){p=null}
     if(p){p.fact=nextFact(r,bank,ctx);return p}
   }
-  const qs=pickUnused(r,bank.trivia,ctx.usedQ,4,x=>x[1],ctx,x=>subjKeys(x[1]));
+  const qs=pickUnused(r,bank.trivia,ctx.usedQ,4,x=>x[1],ctx,x=>subjKeys(x[1]),"trivia");
   const p={type:"trivia",title:"Nostalgia Trivia",items:qs.map(([q,a])=>({q,a})),fact:nextFact(r,bank,ctx)};return p;
 }
 const AK_BUDGET=580; /* pt of answer content per key page (page inner ~688pt minus key heading) */
@@ -789,8 +820,11 @@ function akPagesFor(book,pages){ /* simulate the exact greedy packing used by an
   return Math.max(1,groups);
 }
 function generateBook(opts){
-  const r=rng(opts.seed||1);
-  const book={id:"bk"+Date.now().toString(36)+(bookSeq++),seed:opts.seed||1,
+  /* random seed per book unless one is given (starters/tests): two runs of
+     the same configuration must not produce near-identical books */
+  const seed=opts.seed!=null?opts.seed:((Date.now()%2000000000)+Math.floor(Math.random()*1000000))>>>0;
+  const r=rng(seed);
+  const book={id:"bk"+Date.now().toString(36)+(bookSeq++),seed:seed,
     decade:opts.decade||"mix",sizeTarget:opts.size||100,fontPt:opts.fontPt||24,easy:!!opts.easy,
     mix:opts.mix||null,coverTheme:opts.coverTheme||"sunroom",
     title:opts.title||"",subtitle:opts.subtitle||"",forName:opts.forName||"",publisher:opts.publisher||"",
@@ -821,6 +855,9 @@ function generateBook(opts){
   const counters={};pages.forEach(pg=>{counters[pg.type]=(counters[pg.type]||0)+1;pg.num=counters[pg.type]});
   book.pages=pages;book.totalPages=FIXED_PAGES+pages.length+A;
   book.puzzleCount=pages.length;
+  /* M3 fix: content is sampled without replacement, but if a bank ran out
+     for this configuration the book must SAY so — never repeat silently */
+  if(ctx.exhausted.size)book.poolWarning="The "+bank.label+" bank is exhausted at this size — some content will repeat; Mix or a smaller book avoids this.";
   return book;
 }
 /* ================= PAGE RENDERING ================= */
@@ -833,28 +870,43 @@ function sheet(book,inner,n,cls,extraStyle){
 }
 /* Adaptive grid cell size (pt) so a page never overflows at 20/24/28pt */
 function cellFor(book,p){
-  const f=book.fontPt,AVAIL=640,head=f*5.3,fact=f*3.9;
+  const f=book.fontPt,AVAIL=640,head=f*5.3,fact=f*4.9; /* fact reserve sized for the 0.85× fact type (M5) */
   if(p.type==="wordsearch"){const bank=Math.ceil(p.placed.length/3)*f*1.3+12;return Math.max(19,Math.min(f*1.38,(AVAIL-head-fact-bank)/(p.grid.length*1.08)))}
   if(p.type==="numbersearch"){const bank=Math.ceil(p.placed.length/2)*f*2.55+12;return Math.max(20,Math.min(f*1.3,(AVAIL-head-fact-bank)/(p.grid.length*1.08)))}
   if(p.type==="sudoku")return Math.max(24,Math.min(f*1.55,(AVAIL-head-fact-f*1.7)/(9*1.05)));
   if(p.type==="crossword"){const B=cwBounds(p);const rows=B.mxr-B.mnr+1,cols=B.mxc-B.mnc+1;
     let cell=Math.max(17,Math.min(f*1.38,(AVAIL-head-fact-30-p.placed.length*6)/rows,370/cols));
-    /* fit estimator: shrink clue type (and if needed the grid) until the page fits */
-    const headE=30+f*5.2, factE=f*2.85+23, BUDGET=672;
+    /* fit estimator: shrink the GRID (never the clue type) until the page
+       fits. M5 fix: clue type never drops below max(16pt, 0.8× the chosen
+       size) — the old code shrank clues to 0.56× (≈15–16pt on a 28pt book). */
+    const headE=30+f*5.2, factE=f*3.9+24, BUDGET=672;
     const chars=p.placed.reduce((a,x)=>a+x.clue.length+4,0);
-    let m=0.76;
+    const mMin=Math.max(0.8,16/f);
+    let m=Math.max(0.76,mMin);
     const cluesH=mm=>{const cf=f*mm,colW=Math.max(90,525-cols*cell-22),cpl=Math.max(10,colW/(cf*0.46));
       return (Math.ceil(chars/cpl)+3)*cf*1.34};
-    let est=headE+Math.max(rows*cell,cluesH(m))+factE+12;
-    while(est>BUDGET&&m>0.56){m-=0.06;est=headE+Math.max(rows*cell,cluesH(m))+factE+12}
-    if(est>BUDGET){cell=Math.max(16,(BUDGET-headE-factE-12)/rows);est=headE+Math.max(rows*cell,cluesH(m))+factE+12}
+    const est=()=>headE+Math.max(rows*cell,cluesH(m))+factE+12;
+    while(est()>BUDGET&&cell>16)cell-=1;
     p._cwM=m;
     return cell}
+  if(p.type==="matching"){
+    /* M4 fix: scale the matching items so the page always fits the printable
+       area. Audit layout model (printable height 687.6pt): header ≈ 30+2.8f,
+       fact box worst case ≈ 24+4.49f at the 0.85× fact size, columns start
+       8pt down; one item = scaled icon (2.05f) + scaled padding/margin (26pt)
+       + 3.6pt border. Solve for the largest scale that fits. */
+    const n=(p.objs&&p.objs.length)||6;
+    const budget=625.6-7.29*f;
+    const itemBase=2.05*f+26;
+    let s=1;
+    while(s>0.4&&n*(itemBase*s+3.6)>budget)s=Math.round((s-0.05)*100)/100;
+    p._mS=s;
+    return null}
   return null;
 }
 function factBox(p){return p&&p.fact?`<div class="fact"><b>Did You Know?</b> ${esc(p.fact)}</div>`:""}
-const INSTR={wordsearch:"Find each word in the letter grid. Words run across, down and diagonally.",
- numbersearch:"Find each special number hiding in the digit grid.",
+const INSTR={wordsearch:"Find each word in the letter grid. Words run across, down and diagonally — and sometimes backwards, so check both ways!",
+ numbersearch:"Find each special number hiding in the digit grid. Numbers run across, down and diagonally — and sometimes backwards, so check both ways!",
  sudoku:"Fill every row, column and 3×3 box with the numbers 1 to 9.",
  crossword:"Use the clues to fill in the grid, one letter in each square.",
  scramble:"Unscramble each word. The clue helps!",
@@ -898,7 +950,7 @@ function pageHTML(book,p,idx){
   else if(p.type==="matching"){
     const left=p.objs.map((o,i)=>`<div class="match-item">${objSVG(o,false)}<span>${esc(o.name)}</span><span class="match-line">&nbsp;</span></div>`).join("");
     const right=p.order.map((oi,k)=>`<div class="match-item">${objSVG(p.objs[oi],true)}<span class="ltr">${"ABCDEF"[k]}</span></div>`).join("");
-    body=`<div class="match-cols"><div class="match-col">${left}</div><div class="match-col">${right}</div></div>`;
+    body=`<div class="match-cols" style="--msc:${p._mS||1}"><div class="match-col">${left}</div><div class="match-col">${right}</div></div>`;
   }
   return head+body+factBox(p);
 }
@@ -1054,15 +1106,24 @@ function composeBook(book){
   S.push(coverSheet(book,true));
   return S;
 }
-/* ---- KDP wrap cover: one sheet, front + spine + back ---- */
+/* ---- KDP wrap cover: one sheet, front + spine + back ----
+   Full wrap = bleed 0.125in + back trim + spine + front trim + bleed 0.125in.
+   Trim is 8.5×11in. Spine = pageCount × 0.002252in — KDP's factor for WHITE
+   paper (0.0025 is the CREAM-paper factor; this tool has no paper-stock
+   choice, and KDP puzzle books print on white). */
+function wrapDims(book){
+  const spine=+(((book?book.totalPages:0)*0.002252).toFixed(4));
+  return {spine:spine,W:+(17.25+spine).toFixed(4),H:11.25,trimW:8.5,trimH:11,bleed:0.125};
+}
 function wrapHTML(book){
-  const spineIn=Math.max(0.18,book.totalPages*0.0025);
-  const W=(8.5*2+spineIn+0.25),H=11.25;
+  const d=wrapDims(book),spineIn=d.spine,W=d.W,H=d.H;
+  /* KDP allows spine text only on books of 79+ pages; stay safely clear of
+     the boundary and print none below 80 pages */
+  const spineText=book.totalPages>=80?`<div style="transform:rotate(90deg);white-space:nowrap;font-family:Georgia,serif;font-size:11pt">${esc(book.title)} · ${esc(book.publisher||"Golden Years Activity Studio")}</div>`:"";
   return `<div class="sheet" style="width:${W}in;height:${H}in;${coverVars(book)}">
     <div style="position:absolute;top:0.125in;left:0.125in;width:8.5in;height:11in">${coverHTML(book,true)}</div>
-    <div style="position:absolute;top:0.125in;left:${0.125+8.5}in;width:${spineIn}in;height:11in;background:var(--cv-accent);color:var(--cv-pillink);display:flex;align-items:center;justify-content:center">
-      <div style="transform:rotate(90deg);white-space:nowrap;font-family:Georgia,serif;font-size:11pt">${esc(book.title)} · ${esc(book.publisher||"Golden Years Activity Studio")}</div></div>
-    <div style="position:absolute;top:0.125in;left:${0.125+8.5+spineIn}in;width:8.5in;height:11in">${coverHTML(book,false)}</div>
+    <div style="position:absolute;top:0.125in;left:${(0.125+8.5).toFixed(4)}in;width:${spineIn}in;height:11in;background:var(--cv-accent);color:var(--cv-pillink);display:flex;align-items:center;justify-content:center">${spineText}</div>
+    <div style="position:absolute;top:0.125in;left:${(0.125+8.5+spineIn).toFixed(4)}in;width:8.5in;height:11in">${coverHTML(book,false)}</div>
   </div>`;
 }
 </script>
@@ -1074,9 +1135,13 @@ let cur=null,activeTab="quick";
 let quickSel={decade:"mix",size:100,fontPt:24};
 let buildSel={decade:"mix",size:100,fontPt:24,easy:false,mix:[]};
 function loadBooks(){try{return JSON.parse(localStorage.getItem(LSKEY))||[]}catch(e){return[]}}
-function saveBooks(a){try{localStorage.setItem(LSKEY,JSON.stringify(a))}catch(e){}}
+function saveBooks(a){try{localStorage.setItem(LSKEY,JSON.stringify(a));return true}catch(e){return false}}
 function autosave(){if(!cur)return;const a=loadBooks();const i=a.findIndex(x=>x.id===cur.id);
-  const copy=JSON.parse(JSON.stringify(cur));if(i>=0)a[i]=copy;else a.push(copy);saveBooks(a);
+  const copy=JSON.parse(JSON.stringify(cur));if(i>=0)a[i]=copy;else a.push(copy);
+  /* m13 fix: a failed save must be VISIBLE — device storage fills up with
+     saved books + cover photos, and the old code swallowed the error and
+     let the buyer believe the book was saved when it was not */
+  if(!saveBooks(a))toast("⚠ This book could NOT be saved on this device — storage is full. Delete a saved book in My Books, then generate again. (This book is still open and printable now.)",7000);
   try{localStorage.setItem(LASTKEY,cur.id)}catch(e){}}
 function restoreLast(){if(cur)return;try{const a=loadBooks();if(!a.length)return;
   const id=localStorage.getItem(LASTKEY);const hit=id?a.find(x=>x.id===id):null;
@@ -1094,7 +1159,10 @@ function needBook(el){el.innerHTML=`<h2>Nothing here yet</h2><p class="sub">Gene
 function field(label,val,attrs){return `<div><label class="f">${label}</label><input class="inp" value="${esc(val)}" ${attrs||""}></div>`}
 function doGenerate(opts){
   toast("Building your book — this can take a few seconds…");
-  setTimeout(()=>{cur=generateBook(opts);autosave();toast("Your book is ready: "+cur.totalPages+" pages, "+cur.puzzleCount+" activities.");render()},30);
+  setTimeout(()=>{cur=generateBook(opts);autosave();
+    if(cur.poolWarning)toast("Your book is ready: "+cur.totalPages+" pages, "+cur.puzzleCount+" activities. ⚠ "+cur.poolWarning,8000);
+    else toast("Your book is ready: "+cur.totalPages+" pages, "+cur.puzzleCount+" activities.");
+    render()},30);
 }
 /* ---------- Quick Start ---------- */
 const QS_THEMES=[["mix","🌼","Golden Mix"],["fifties","🎙","1950s"],["sixties","☮","1960s"],["seventies","🪩","1970s"],["eighties","📼","1980s"]];
@@ -1109,7 +1177,7 @@ function renderQuick(el){
   <div class="qs-step">Step 1 · Pick a theme</div>
   <div class="theme-cards">${QS_THEMES.map(([k,ic,l])=>`<div class="tcard ${quickSel.decade===k?"sel":""}" data-qtheme="${k}"><span class="tic">${ic}</span><span class="tlab">${l}</span></div>`).join("")}</div>
   <div class="qs-step">Step 2 · Book size &amp; print size</div>
-  <div class="pill-row">${[[50,"50 pages","Cosy booklet"],[100,"100 pages","Most popular"],[120,"120+ pages","Big value book"]].map(([v,l,s])=>`<div class="pill ${quickSel.size===v?"sel":""}" data-qsize="${v}">${l}<small>${s}</small></div>`).join("")}</div>
+  <div class="pill-row">${[[50,"50 pages","Cosy booklet"],[100,"100 pages","Most popular"],[120,"120 pages","Big value book"]].map(([v,l,s])=>`<div class="pill ${quickSel.size===v?"sel":""}" data-qsize="${v}">${l}<small>${s}</small></div>`).join("")}</div>
   <div class="pill-row" style="margin-top:8px">${[20,24,28].map(v=>`<div class="pill ${quickSel.fontPt===v?"sel":""}" data-qfont="${v}">${v}pt<small>${v===20?"Large":v===24?"Extra large":"Jumbo print"}</small></div>`).join("")}</div>
   <div class="qs-step">Step 3 · Make my book</div>
   <button id="qGen" type="button">⚙ Generate My Book</button>
@@ -1122,6 +1190,7 @@ function renderQuick(el){
     r.innerHTML=`<div class="qs-ready"><div style="font-size:19px;font-weight:800">✅ Your book is ready!</div>
     ${coverPreviewHTML(cur,false,0.42)}
     <div class="stats">“${esc(cur.title)}” — ${cur.totalPages} pages · ${cur.puzzleCount} activities · ${cur.fontPt}pt large print</div>
+    ${cur.poolWarning?`<div style="background:#fdf3d7;border:1.5px solid #d9a62e;border-radius:10px;padding:10px 14px;margin:0 auto 12px;max-width:520px;font-size:14.5px">⚠ <b>Please note:</b> ${esc(cur.poolWarning)}</div>`:""}
     <button id="qPdf" type="button">🖨 Get the Complete Book (PDF)</button>
     <div class="btn-row" style="justify-content:center"><button class="btn" id="qCover" type="button">🎨 Change the Cover</button><button class="btn" id="qAgain" type="button">🔀 Make Another Book</button></div></div>`;
     $("#qPdf").onclick=()=>printBook();
@@ -1134,14 +1203,14 @@ function renderBuild(el){
   <div class="grid2">
     <div><label class="f">Theme (decade)</label><select class="inp" id="bDecade">
       ${[["mix","🌼 Golden Mix — all four decades"],["fifties","1950s — The Fabulous Fifties"],["sixties","1960s — The Swinging Sixties"],["seventies","1970s — The Groovy Seventies"],["eighties","1980s — The Totally Eighties"]].map(([v,l])=>`<option value="${v}" ${buildSel.decade===v?"selected":""}>${l}</option>`).join("")}</select></div>
-    <div><label class="f">Book size</label><select class="inp" id="bSize">${[50,100,120].map(v=>`<option value="${v}" ${buildSel.size===v?"selected":""}>${v===120?"120+":v} pages</option>`).join("")}</select></div>
+    <div><label class="f">Book size</label><select class="inp" id="bSize">${[50,100,120].map(v=>`<option value="${v}" ${buildSel.size===v?"selected":""}>${v} pages</option>`).join("")}</select></div>
     <div><label class="f">Print size</label><select class="inp" id="bFont">${[20,24,28].map(v=>`<option value="${v}" ${buildSel.fontPt===v?"selected":""}>${v}pt large print</option>`).join("")}</select></div>
     <div><label class="f">Easy mode (gentler puzzles, smaller grids)</label><select class="inp" id="bEasy"><option value="0" ${!buildSel.easy?"selected":""}>Standard</option><option value="1" ${buildSel.easy?"selected":""}>Easy mode ON</option></select></div>
   </div>
   <label class="f" style="margin-top:14px">Activity mix (tick the ones to include — the book cycles through them)</label>
   <div class="checkrow" id="bMix">${Object.keys(ACTIVITY_LABEL).map(k=>`<label><input type="checkbox" data-mix="${k}" ${!buildSel.mix.length||buildSel.mix.includes(k)?"checked":""}> ${ACTIVITY_LABEL[k]}</label>`).join("")}</div>
   <div class="btn-row"><button class="btn btn-cta" id="bGen" type="button">⚙ Generate Book With These Settings</button></div>
-  ${cur?`<p class="sub" style="margin-top:14px">Current book: <b>${esc(cur.title)}</b> — ${cur.totalPages} pages, ${cur.puzzleCount} activities. Pages: ${cur.pages.map(p=>ACTIVITY_LABEL[p.type]).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")}</p>`:`<p class="sub" style="margin-top:14px">No book yet — generate one above.</p>`}`;
+  ${cur?`<p class="sub" style="margin-top:14px">Current book: <b>${esc(cur.title)}</b> — ${cur.totalPages} pages, ${cur.puzzleCount} activities. Pages: ${cur.pages.map(p=>ACTIVITY_LABEL[p.type]).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")}</p>${cur.poolWarning?`<div style="background:#fdf3d7;border:1.5px solid #d9a62e;border-radius:10px;padding:10px 14px;font-size:14.5px">⚠ <b>Please note:</b> ${esc(cur.poolWarning)}</div>`:""}`:`<p class="sub" style="margin-top:14px">No book yet — generate one above.</p>`}`;
   $("#bGen").onclick=()=>{
     buildSel.decade=$("#bDecade").value;buildSel.size=+$("#bSize").value;buildSel.fontPt=+$("#bFont").value;buildSel.easy=$("#bEasy").value==="1";
     buildSel.mix=Array.from(el.querySelectorAll("[data-mix]:checked")).map(x=>x.dataset.mix);
@@ -1181,7 +1250,7 @@ function renderDesign(el){
   <input type="file" id="dPhotoFile" accept="image/*" hidden>
   <div class="cov-prev">${coverPreviewHTML(cur,false,0.4)}${coverPreviewHTML(cur,true,0.4)}</div>
   <div class="btn-row" style="justify-content:center"><button class="btn" id="dPng" type="button">🖼 Download Front Cover (PNG)</button><button class="btn btn-gold" id="dWrap" type="button">📚 KDP Wrap Cover (Print)</button></div>
-  <p class="sub" style="text-align:center">Wrap cover = front + spine + back on one sheet for an 8.5×11 KDP paperback. Spine width for this book: <b>${(cur.totalPages*0.0025).toFixed(3)}″</b> (${cur.totalPages} pages).</p>`;
+  <p class="sub" style="text-align:center">Wrap cover = front + spine + back on one sheet for an 8.5×11 KDP paperback. Spine width for this book: <b>${(cur.totalPages*0.002252).toFixed(3)}″</b> (${cur.totalPages} pages, KDP white paper).</p>`;
   const bind=(id,key)=>{const n=$(id);n.value=cur[key]||"";n.addEventListener("input",()=>{cur[key]=n.value;autosave();chipUpdate()});
     n.addEventListener("change",()=>render())};
   bind("#dTitle","title");bind("#dSubtitle","subtitle");bind("#dFor","forName");bind("#dPub","publisher");
@@ -1196,7 +1265,10 @@ function renderDesign(el){
 }
 function coverPNG(book){
   const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;
-  const cv=document.createElement("canvas");cv.width=1275;cv.height=1650;const x=cv.getContext("2d");
+  /* m10 fix: render at 300 DPI (2550×3300 for 8.5×11in) — the drawing code
+     below works in 150-DPI coordinates, so scale the context ×2 */
+  const cv=document.createElement("canvas");cv.width=2550;cv.height=3300;const x=cv.getContext("2d");
+  x.scale(2,2);
   x.fillStyle=th.bg;x.fillRect(0,0,1275,1650);
   x.strokeStyle=th.accent;x.lineWidth=6;x.strokeRect(42,42,1191,1566);
   x.strokeStyle=th.accent2;x.lineWidth=2;x.strokeRect(60,60,1155,1530);
@@ -1233,12 +1305,18 @@ function wrapTextC(x,text,cx,y,maxW,lh){const words=String(text).split(/\s+/);le
 function standaloneBookHTML(){
   const mainStyle=document.querySelector("style")?document.querySelector("style").textContent:"";
   const pageStyle=$("#pageStyle")?$("#pageStyle").textContent:"";
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.title)}</title><style>${mainStyle}</style><style>${pageStyle}</style><style>#printRoot{display:block}.savebar{position:sticky;top:0;z-index:9;background:#1B2E26;color:#FDF8F0;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55}.savebar b{color:#fff}@media print{.savebar{display:none}#printRoot .sheet{zoom:1!important}}</style></head><body><div class="savebar">📄 <b>Your book is ready.</b> To save it as a PDF: tap the browser menu <b>⋮</b> → <b>Share</b> → <b>Print</b> → <b>Save as PDF</b>. Paper: ${settings.paper==="a4"?"A4":"Letter"} · Margins: None · Tick “Background graphics” for the colour edition.</div><div id="printRoot" class="${settings.inkSaver?"ink-saver":""}">${$("#printRoot").innerHTML}</div><script>(function(){function fit(){var w=window.innerWidth||816;document.querySelectorAll("#printRoot .sheet").forEach(function(s){var sw=s.offsetWidth||816;s.style.zoom=Math.min(1,w/sw)})}window.addEventListener("resize",fit);fit()})();<\/script></body></html>`;
+  const mob=/Android|iPhone|iPad/i.test(navigator.userAgent||"");
+  const how=mob?`tap the browser menu <b>⋮</b> → <b>Share</b> → <b>Print</b> → <b>Save as PDF</b>`:`click the green button below (or press <b>Ctrl/Cmd + P</b>) and choose <b>Save as PDF</b>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.title)}</title><style>${mainStyle}</style><style>${pageStyle}</style><style>#printRoot{display:block}.savebar{position:sticky;top:0;z-index:9;background:#1B2E26;color:#FDF8F0;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55}.savebar b{color:#fff}.savebar button{display:block;margin-top:10px;background:#2F9E44;color:#fff;border:none;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}@media print{.savebar{display:none}#printRoot .sheet{zoom:1!important}}</style></head><body><div class="savebar">📄 <b>Your book is ready.</b> To save it as a PDF: ${how}. Paper: ${settings.paper==="a4"?"A4":"Letter"} · Margins: None · Tick “Background graphics” for the colour edition.<button type="button" onclick="window.print()">🖨 Print / Save as PDF</button></div><div id="printRoot" class="${settings.inkSaver?"ink-saver":""}">${$("#printRoot").innerHTML}</div><script>(function(){function fit(){var w=window.innerWidth||816;document.querySelectorAll("#printRoot .sheet").forEach(function(s){var sw=s.offsetWidth||816;s.style.zoom=Math.min(1,w/sw)})}window.addEventListener("resize",fit);fit()})();<\/script></body></html>`;
 }
-function setPageStyle(wrap){
+function setPageStyle(wrap,book){
   const sz=settings.paper==="a4"?{name:"A4",w:"210mm",h:"297mm"}:{name:"letter",w:"8.5in",h:"11in"};
   let st=$("#pageStyle");if(!st){st=document.createElement("style");st.id="pageStyle";document.head.appendChild(st)}
-  st.textContent=wrap?`@page{size:17.25in 11.25in;margin:0}`:`@page{size:${sz.name};margin:0}#printRoot .sheet{width:${sz.w};height:${sz.h}}`;
+  if(wrap){const d=wrapDims(book||cur);
+    /* @page must match the generated wrap sheet EXACTLY (C2 fix — it used to
+       be a hardcoded 17.25×11.25in regardless of spine/page count) */
+    st.textContent=`@page{size:${d.W}in ${d.H}in;margin:0}#printRoot .sheet{width:${d.W}in;height:${d.H}in}`}
+  else st.textContent=`@page{size:${sz.name};margin:0}#printRoot .sheet{width:${sz.w};height:${sz.h}}`;
 }
 function needBookAction(){toast("No book yet — tap ⚙ Generate first, or open one in My Books.");if(activeTab!=="quick"){activeTab="quick";render()}window.scrollTo({top:0,behavior:"smooth"})}
 function printBook(){if(!cur){needBookAction();return}
@@ -1247,20 +1325,23 @@ function printBook(){if(!cur){needBookAction();return}
   setPageStyle(false);
   const old=document.title;document.title=cur.title.replace(/[^\w\- ]/g,"");
   toast("Preparing your book…");
-  if(/Android/i.test(navigator.userAgent||"")){
-    const w=window.open("","_blank");
-    if(w){try{w.document.open();w.document.write(standaloneBookHTML());w.document.close();toast("Book opened in a new tab — ⋮ menu → Share → Print → Save as PDF.");document.title=old;return}catch(e){}}
-    toast("Print window opening — choose “Save as PDF”.");
-  }
+  /* C1 fix: EVERY platform gets the standalone book document (a clean page
+     containing only the book). The old code did this only on Android and
+     called window.print() on the app document elsewhere — where #printRoot
+     is display:none, so desktop/iOS buyers got the studio UI, not the book.
+     If the popup is blocked, the fallback print of this document is still
+     correct thanks to the @media print rules (only #printRoot prints). */
+  const w=window.open("","_blank");
+  if(w){try{w.document.open();w.document.write(standaloneBookHTML());w.document.close();toast("Book opened in a new tab — use its Print / Save as PDF button.");document.title=old;return}catch(e){}}
+  toast("Popup blocked — printing from here instead. Choose “Save as PDF”.");
   setTimeout(()=>{window.print();document.title=old},350);
 }
 function printWrap(){if(!cur){needBookAction();return}
   const root=$("#printRoot");root.innerHTML=wrapHTML(cur);root.className=settings.inkSaver?"ink-saver":"";
-  setPageStyle(true);toast("Preparing the KDP wrap cover…");
-  if(/Android/i.test(navigator.userAgent||"")){
-    const w=window.open("","_blank");
-    if(w){try{w.document.open();w.document.write(standaloneBookHTML());w.document.close();document.title=document.title;return}catch(e){}}
-  }
+  setPageStyle(true,cur);toast("Preparing the KDP wrap cover…");
+  const w=window.open("","_blank");
+  if(w){try{w.document.open();w.document.write(standaloneBookHTML());w.document.close();toast("Wrap cover opened in a new tab — use its Print / Save as PDF button.");return}catch(e){}}
+  toast("Popup blocked — printing from here instead. Choose “Save as PDF”.");
   setTimeout(()=>{window.print()},350);
 }
 function renderExport(el){
@@ -1297,16 +1378,23 @@ function renderBooks(el){
     toast("Preparing your starter book…");
     setTimeout(()=>{cur=generateBook({decade:s.decade,size:50,fontPt:24,seed:s.seed,title:s.title,coverTheme:s.coverTheme});autosave();activeTab="quick";render();toast("Starter book opened — make it yours in the Cover Studio.")},30)});
   el.querySelectorAll("[data-open]").forEach(btn=>btn.onclick=()=>{const b=loadBooks().find(x=>x.id===btn.dataset.open);if(b){cur=JSON.parse(JSON.stringify(b));try{localStorage.setItem(LASTKEY,cur.id)}catch(e){}activeTab="quick";render();toast("Book opened.")}});
-  el.querySelectorAll("[data-dup]").forEach(btn=>btn.onclick=()=>{const arr=loadBooks();const b=arr.find(x=>x.id===btn.dataset.dup);if(b){const c=JSON.parse(JSON.stringify(b));c.id="bk"+Date.now().toString(36);c.title=c.title+" (Copy)";arr.push(c);saveBooks(arr);render();toast("Duplicated.")}});
+  el.querySelectorAll("[data-dup]").forEach(btn=>btn.onclick=()=>{const arr=loadBooks();const b=arr.find(x=>x.id===btn.dataset.dup);if(b){const c=JSON.parse(JSON.stringify(b));c.id="bk"+Date.now().toString(36);c.title=c.title+" (Copy)";arr.push(c);if(!saveBooks(arr)){toast("⚠ Could not duplicate — device storage is full.",5000);return}render();toast("Duplicated.")}});
   el.querySelectorAll("[data-del]").forEach(btn=>btn.onclick=()=>{saveBooks(loadBooks().filter(x=>x.id!==btn.dataset.del));if(cur&&cur.id===btn.dataset.del)cur=null;render();toast("Book deleted.")});
 }
 /* ---------- Etsy Kit ---------- */
 function renderEtsy(el){
   if(!cur)return needBook(el);
   const bank=bankFor(cur);
-  const title=(`${cur.title} | Large Print Activity Book for Seniors | ${cur.puzzleCount} Puzzles: Word Search, Sudoku, Crossword, Mazes & Nostalgia Trivia | ${bank.name} | Printable PDF`).slice(0,140);
+  /* m12 fix: the listing is built from the activity types ACTUALLY in this
+     book — the old kit always named every type, misdescribing custom mixes */
+  const SHORT={wordsearch:"Word Search",sudoku:"Sudoku",crossword:"Crossword",numbersearch:"Number Search",maze:"Mazes",scramble:"Word Scrambles",trivia:"Nostalgia Trivia",phrases:"Finish-the-Phrase",prompts:"Talk About It",matching:"Picture Matching"};
+  const present=[...new Set(cur.pages.map(p=>p.type))];
+  const names=present.map(t=>SHORT[t]);
+  const titleList=names.length>5?names.slice(0,5).join(", ")+" & More":names.join(", ");
+  const title=(`${cur.title} | Large Print Activity Book for Seniors | ${cur.puzzleCount} Puzzles: ${titleList} | ${bank.name} | Printable PDF`).slice(0,140);
   const tags=["large print puzzles","senior activity book","nostalgia trivia","word search large print","sudoku large print","crossword book seniors","memory lane gift","grandma gift printable","grandpa gift","easy read puzzles","brain boosting fun","printable puzzle book","activity book adults"].join(", ");
-  const desc=`${cur.title} — a complete ${cur.totalPages}-page large-print activity book with ${cur.puzzleCount} relaxing activities.\n\nWHAT'S INSIDE\n• Word searches, sudoku, crosswords, number searches, mazes and word scrambles\n• Nostalgia trivia, Finish-the-Phrase and “Talk About It” memory pages from ${bank.name}\n• A full large-print answer key\n• Beautiful designed front and back covers\n\nPRINTED LARGE & CLEAR\nEvery page uses ${cur.fontPt}pt high-contrast print — easy on the eyes, kind to tired hands.\n\nYOU WILL RECEIVE\n1 printable PDF (${cur.totalPages} pages, ${settings.paper==="a4"?"A4":"US Letter"}). Print at home or at any copy shop.\n\nA thoughtful gift for parents, grandparents and anyone who loves the golden days.`;
+  const hasAnswers=present.some(t=>t!=="prompts");
+  const desc=`${cur.title} — a complete ${cur.totalPages}-page large-print activity book with ${cur.puzzleCount} relaxing activities.\n\nWHAT'S INSIDE\n${names.map(n=>"• "+n).join("\n")}\n• All themed around ${bank.name}${hasAnswers?"\n• A full large-print answer key":""}\n• Beautiful designed front and back covers\n\nPRINTED LARGE & CLEAR\nEvery page uses ${cur.fontPt}pt high-contrast print — easy on the eyes, kind to tired hands.\n\nYOU WILL RECEIVE\n1 printable PDF (${cur.totalPages} pages, ${settings.paper==="a4"?"A4":"US Letter"}). Print at home or at any copy shop.\n\nA thoughtful gift for parents, grandparents and anyone who loves the golden days.`;
   el.innerHTML=`<h2>Etsy Listing Kit</h2><p class="sub">Ready-to-paste listing text for this book. Copy each box into your Etsy listing.</p>
   <label class="f">Listing title (${title.length}/140)</label><textarea class="inp" rows="3" readonly>${esc(title)}</textarea>
   <label class="f" style="margin-top:12px">Tags</label><textarea class="inp" rows="3" readonly>${esc(tags)}</textarea>
@@ -1397,7 +1485,7 @@ function runTests(){
   /* KDP wrap */
   {const b=generateBook({decade:"mix",size:100,fontPt:24,seed:9});
    const w=wrapHTML(b);T("wrap cover builds with spine",w.includes("17.")||w.includes("in;")&&w.length>500,"len="+w.length);
-   T("spine width math",Math.abs(b.totalPages*0.0025-0.25)<1e-9);}
+   T("spine width math",Math.abs(b.totalPages*0.002252-0.2252)<1e-9);}
   /* regression: phrase answers never just repeat the prompt; AK headers never "Pages X–X" */
   {let badPhrase=false;for(const k of DECADE_KEYS)for(const [s,e] of BANKS[k].phrases)if(s.trim()===e.trim())badPhrase=true;
    T("no phrase answer repeats its prompt",!badPhrase);
@@ -1527,9 +1615,6 @@ function interpretLicenseResponse(data) {
   }
 
   function initGate() {
-    var saved = storedLicense();
-    if (saved) { showLicenseBar(saved.name, saved.code); unlock(); return; }
-
     var form = document.getElementById('lock-form');
     var nameInput = document.getElementById('lock-name');
     var codeInput = document.getElementById('lock-input');
@@ -1569,6 +1654,40 @@ function interpretLicenseResponse(data) {
         .then(function (res) { return res.json(); })
         .then(function (data) { if (timer) clearTimeout(timer); return interpretLicenseResponse(data); })
         .catch(function (err) { if (timer) clearTimeout(timer); throw err; });
+    }
+
+    /* M2 fix: a saved license is RE-VERIFIED with the server on every load
+       (the old code unlocked from localStorage alone, so any typed-in keys
+       bypassed the gate and codes could never be revoked). Outcomes:
+       - server says OK            → unlock;
+       - server explicitly refuses → stay locked, forget the saved code;
+       - server unreachable / times out (it has shown ~180 s latency) →
+         allow THIS session so an honest buyer is never locked out by a
+         slow server; verification is retried on the next load. */
+    var saved = storedLicense();
+    if (saved) {
+      nameInput.value = saved.name;
+      codeInput.value = saved.code;
+      showInfo('Welcome back — re-checking your saved license. This can take up to 30 seconds on a slow connection…');
+      checkLicense(saved.name, saved.code)
+        .catch(function () {
+          showInfo('Still checking — the server was slow to answer, trying once more…');
+          return checkLicense(saved.name, saved.code);
+        })
+        .then(function (decision) {
+          if (decision.action === 'unlock') {
+            showLicenseBar(saved.name, saved.code);
+            unlock();
+          } else {
+            try { localStorage.removeItem(NAME_KEY); localStorage.removeItem(CODE_KEY); } catch (e) { /* private mode */ }
+            codeInput.value = '';
+            showError(decision.message);
+          }
+        })
+        .catch(function () {
+          showLicenseBar(saved.name, saved.code);
+          unlock();
+        });
     }
 
     form.addEventListener('submit', function (ev) {
