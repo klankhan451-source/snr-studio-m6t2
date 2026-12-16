@@ -1357,7 +1357,7 @@ const COVER_PHOTOS={mix:30116568,fifties:39119201,sixties:4592080,seventies:9548
      below works in 150-DPI coordinates, so scale the context ×2 */
   const cv=document.createElement("canvas");cv.width=2550;cv.height=3300;const x=cv.getContext("2d");
   x.scale(2,2);
-  if(be){const g=x.createLinearGradient(0,0,1275,1650);g.addColorStop(0,be[0]);g.addColorStop(0.55,be[1]);g.addColorStop(1,be[2]);x.fillStyle=g;}else{x.fillStyle=th.bg;}x.fillRect(0,0,1275,1650);}drawCoverScene(x,book);if(false){if(false){x.fillStyle="rgba(255,247,204,.9)";x.beginPath();x.arc(1040,250,92,0,7);x.fill();x.fillStyle="rgba(5,46,22,.38)";x.beginPath();x.ellipse(210,1580,620,250,0,0,7);x.fill();x.beginPath();x.ellipse(1080,1620,620,280,0,0,7);x.fill();}
+  if(be){const g=x.createLinearGradient(0,0,1275,1650);g.addColorStop(0,be[0]);g.addColorStop(0.55,be[1]);g.addColorStop(1,be[2]);x.fillStyle=g;}else{x.fillStyle=th.bg;}x.fillRect(0,0,1275,1650);drawCoverScene(x,book);if(false){x.fillStyle="rgba(255,247,204,.9)";x.beginPath();x.arc(1040,250,92,0,7);x.fill();x.fillStyle="rgba(5,46,22,.38)";x.beginPath();x.ellipse(210,1580,620,250,0,0,7);x.fill();x.beginPath();x.ellipse(1080,1620,620,280,0,0,7);x.fill();}
   x.strokeStyle=be?"#c9a86a":th.accent;x.lineWidth=6;x.strokeRect(42,42,1191,1566);
   x.strokeStyle=th.accent2;x.lineWidth=2;x.strokeRect(60,60,1155,1530);
   x.fillStyle=th.accent;x.beginPath();x.roundRect(238,86,799,58,29);x.fill();
