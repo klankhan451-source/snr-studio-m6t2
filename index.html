@@ -281,6 +281,43 @@ table.grid td,.ws-grid td{font-family:Georgia,serif;font-weight:700}
 @media print{.pg,.page,.sheet{box-shadow:none}}
 /* cover subtitle contrast on dark Beautiful Edition styles */
 .cover-garden .cov-sub,.cover-ocean .cov-sub,.cover-sunset .cov-sub,.cover-lavender .cov-sub,.cover-navy .cov-sub{color:#fff!important;opacity:.94}
+.cover-tea .cov-title,.cover-tea .cov-sub{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.cov-artbox{width:5.7in;max-width:90%;margin:.08in auto 0}
+.cov-artbox svg{width:100%;height:auto;display:block;border-radius:20px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 0 0 2px rgba(201,168,106,.8)}
+.cov-back .back-head{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.cov-back .back-bullets{color:#fff!important;text-shadow:0 1px 7px rgba(0,0,0,.55)}
+.cov-back .cov-pub{color:#3f2a12!important}
+.theme-cards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tcard{overflow:hidden;border-radius:18px!important;padding:0 0 12px!important;background:#fffaf0!important;border:2px solid #e7d3a1!important;box-shadow:0 8px 22px rgba(69,45,10,.14);transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(69,45,10,.2)}
+.tcard.sel{border-color:#b45309!important;box-shadow:0 0 0 3px #fde68a,0 14px 28px rgba(69,45,10,.22)}
+.tcard .tart{display:block}.tcard .tart svg{width:100%;height:auto;display:block}
+.tcard .tic{display:block;font-size:22px;margin-top:8px}.tcard .tlab{display:block;font-weight:800;font-size:19px;color:#14532d}.tcard .tdesc{display:block;font-size:13.5px;color:#6b5b45;padding:2px 10px 0;line-height:1.35}
+.pg{background:radial-gradient(circle at 50% 0%,#fffdf4,#fffaf0 55%,#fdf3d8)!important}
+.pg-title{font-size:31pt!important;text-shadow:0 1px 0 #fff}
+.pg-kicker,.kicker{letter-spacing:.14em;text-transform:uppercase;color:#b45309!important;font-weight:800}
+.word-bank{box-shadow:inset 0 0 0 2px #fdf3d8,0 6px 16px rgba(69,45,10,.08)}
+table.grid td,.ws-grid td{background:rgba(255,255,255,.72)}
+.clue-list li::marker,.clues li::marker{color:#b45309;font-weight:800}
+.divider h2{font-family:Georgia,serif!important;text-shadow:0 2px 0 #fff}
+.divider::after{content:"❦";font-size:30pt;color:#b45309;margin-top:.18in}
+.keepsake{border-radius:20px}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:8px 0 14px}
+.color-swatch{cursor:pointer;text-align:left;background:#fff;border:2px solid #e7d3a1;border-radius:14px;padding:7px;font-family:inherit;box-shadow:0 4px 12px rgba(69,45,10,.08)}
+.color-swatch:hover{transform:translateY(-2px)}
+.color-swatch.sel{border-color:#14532d;box-shadow:0 0 0 3px #bbf7d0}
+.color-swatch .cblock{display:flex;align-items:center;justify-content:center;height:42px;border-radius:9px;color:#fff;font-size:24px;font-weight:900;text-shadow:0 1px 5px rgba(0,0,0,.55);border:1px solid rgba(0,0,0,.14)}
+.color-swatch .cname{display:block;font-weight:800;font-size:14.5px;margin-top:6px;color:#2b2118}
+.color-swatch .chex{display:block;font-size:12.5px;color:#6b5b45;font-family:ui-monospace,monospace}
+.anycolor{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fffaf0;border:1.5px solid #e7d3a1;border-radius:14px;padding:12px}
+.anycolor input[type=color]{width:64px;height:48px;border:2px solid #c9a86a;border-radius:10px;background:#fff;cursor:pointer;padding:3px}
+.anycolor input[type=text]{width:118px;font-size:17px;font-family:ui-monospace,monospace;padding:11px;border:1.5px solid #c9a86a;border-radius:10px;text-transform:uppercase}
+.cov-light .cov-title,.cov-light .cov-sub,.cov-light .back-head,.cov-light .back-bullets{color:#2b2118!important;text-shadow:none!important}
+.support-box{margin:22px auto 8px;max-width:980px;background:linear-gradient(135deg,#14532d,#166534 55%,#b45309);color:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 32px rgba(20,83,45,.28);text-align:center}
+.support-box h2{margin:0 0 8px;font-family:Georgia,serif;font-size:28px}
+.support-box p{margin:6px auto;max-width:760px;line-height:1.5}
+.support-btn{display:inline-block;margin-top:12px;background:#fff;color:#14532d;font-weight:900;font-size:18px;padding:14px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.support-btn:hover{background:#fef3c7}
 </style>
 </head>
 <body>
@@ -297,6 +334,7 @@ table.grid td,.ws-grid td{font-family:Georgia,serif;font-weight:700}
       <div id="lock-error" class="lock-error" hidden></div>
     </form>
     <p class="lock-note">One code per buyer — it registers to your name on first use.</p>
+<p class="lock-note">Need help unlocking? <a href="mailto:mdovkhan01@gmail.com?subject=Seniors%20Studio%20unlock%20help&body=Hello%20Support%2C%0A%0AI%20need%20help%20unlocking%20the%20studio.%20I%20have%20attached%20a%20screenshot%20of%20the%20problem.">✉️ Email Support — mdovkhan01@gmail.com</a> (please attach a screenshot)</p>
   </div>
 </div>
 
@@ -317,6 +355,7 @@ table.grid td,.ws-grid td{font-family:Georgia,serif;font-weight:700}
 </header>
 <nav class="tabs" id="tabNav"></nav>
 <main id="panels"></main>
+<section class="support-box" id="supportBox" aria-label="Support"><h2>💬 Need help? Contact Support</h2><p>Something not working, a color or cover not applying, or a PDF problem? Email us and we will help you fix it.</p><p><b>Please attach a screenshot</b> of the problem screen, and tell us which button you tapped and what happened. That helps us solve it fast.</p><a class="support-btn" href="mailto:mdovkhan01@gmail.com?subject=Seniors%20Activity%20Book%20Studio%20Support&body=Hello%20Support%2C%0A%0AI%20need%20help%20with%3A%0A%0AWhat%20I%20tapped%3A%0AWhat%20happened%3A%0A%0AI%20have%20attached%20a%20screenshot%20of%20the%20problem.%0A">✉️ Email Support — mdovkhan01@gmail.com</a><p style="font-size:14px;opacity:.92">Support is by Email and Telegram. Email us above and ask for the Telegram group invite if you would like to join.</p></section>
 <div id="actionBar"><button class="ab-btn ab-gen" id="abGen" type="button">⚙ Generate Book</button><button class="ab-btn ab-print" id="abPrint" type="button">🖨 Print / Save PDF</button></div>
 </div>
 <div id="toast" hidden></div>
@@ -1043,19 +1082,27 @@ function motifSVG(kind,th){
   if(kind==="quilt")return `<svg viewBox="0 0 200 170"><g stroke="#F4EFE6" stroke-width="3">${Array.from({length:4},(_,r)=>Array.from({length:5},(_,c)=>`<rect x="${14+c*35}" y="${12+r*37}" width="35" height="37" fill="${(r+c)%3===0?b:(r+c)%3===1?a:"#3D5A80"}"/>`).join("")).join("")}</g></svg>`;
   return `<svg viewBox="0 0 200 170"><g fill="${b}">${Array.from({length:12},(_,i)=>{const an=i*Math.PI/6;const x1=100+Math.cos(an)*26,y1=85+Math.sin(an)*26,x2=100+Math.cos(an)*76,y2=85+Math.sin(an)*76;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${b}" stroke-width="7" stroke-linecap="round"/>`}).join("")}</g><circle cx="100" cy="85" r="25" fill="${a}"/></svg>`;
 }
-function coverVars(book){const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;
+const COMMON_COLORS=[["Red","#DC2626"],["Crimson","#BE123C"],["Burgundy","#7F1D1D"],["Orange","#EA580C"],["Peach","#FDBA74"],["Amber","#F59E0B"],["Gold","#B45309"],["Yellow","#FACC15"],["Cream","#FFF3D6"],["Beige","#D6C7A8"],["Lime","#84CC16"],["Green","#16A34A"],["Emerald","#059669"],["Sage","#5F7161"],["Teal","#0D9488"],["Cyan","#06B6D4"],["Sky Blue","#0284C7"],["Blue","#2563EB"],["Navy","#1E3A8A"],["Indigo","#4F46E5"],["Violet","#7C3AED"],["Purple","#9333EA"],["Lavender","#A78BFA"],["Pink","#EC4899"],["Rose","#F43F5E"],["Brown","#92400E"],["Gray","#6B7280"],["Charcoal","#374151"],["Black","#111827"],["White","#FFFFFF"]];
+function validHex(v){return /^#[0-9a-fA-F]{6}$/.test(v||"");}
+function isDarkHex(v){if(!validHex(v))return true;const n=parseInt(v.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)<150;}
+function coverCustomClass(book){return book&&validHex(book.coverColor)?(isDarkHex(book.coverColor)?" cov-custom":" cov-custom cov-light"):"";}
+function coverCustomStyle(book){return book&&validHex(book.coverColor)?"background:"+book.coverColor+";":"";}
+const BEAUTIFUL_COVERS={garden:["#14532d","#65a30d","#fde68a"],ocean:["#0c4a6e","#0284c7","#bae6fd"],sunset:["#7c2d12","#ea580c","#fde68a"],lavender:["#4c1d95","#8b5cf6","#fbcfe8"],tea:["#78350f","#b45309","#fef3c7"],navy:["#111827","#1e3a8a","#93c5fd"]};
+function coverStyleOf(book){if(book&&book.coverStyle!==undefined)return book.coverStyle;const t=((book&&book.title)||"")+" "+((book&&book.subtitle)||"");if(/ocean|sea|beach|coastal|lighthouse|sail/i.test(t))return "ocean";if(/garden|flower|botanical/i.test(t))return "garden";return {mix:"garden",fifties:"tea",sixties:"lavender",seventies:"sunset",eighties:"navy"}[book&&book.decade]||"garden";}
+function coverArtSVG(book){const st=coverStyleOf(book),c=validHex(book.coverColor)?[book.coverColor,book.coverColor,"#fff7cc"]:(BEAUTIFUL_COVERS[st]||BEAUTIFUL_COVERS.garden),d=book.decade||"mix",id="ca"+st+d;const sky=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><rect width="640" height="420" fill="url(#${id})"/><circle cx="522" cy="80" r="64" fill="#fff7cc" opacity=".25"/><circle cx="522" cy="80" r="44" fill="#fff7cc"/>`;const hills=`<path d="M0 302 Q160 222 330 292 T640 278 V420 H0Z" fill="#14532d" opacity=".5"/><path d="M0 352 Q200 288 420 342 T640 332 V420 H0Z" fill="#052e16" opacity=".62"/>`;const scenes={mix:`<g><circle cx="150" cy="205" r="64" fill="#166534"/><circle cx="205" cy="238" r="48" fill="#15803d"/><rect x="158" y="248" width="17" height="98" fill="#78350f"/><rect x="262" y="232" width="152" height="106" rx="9" fill="#fffaf0"/><path d="M246 236 L338 164 L430 236Z" fill="#7c2d12"/><rect x="316" y="278" width="44" height="60" rx="19" fill="#78350f"/><rect x="278" y="256" width="34" height="34" fill="#fde68a"/><rect x="366" y="256" width="34" height="34" fill="#fde68a"/><g fill="#f472b6"><circle cx="92" cy="356" r="13"/><circle cx="150" cy="378" r="11"/><circle cx="470" cy="362" r="13"/><circle cx="545" cy="382" r="11"/></g><g fill="#facc15"><circle cx="120" cy="384" r="10"/><circle cx="505" cy="386" r="10"/></g><path d="M70 92 q18-16 36 0 M122 70 q15-13 30 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,fifties:`<g><rect x="150" y="205" width="340" height="128" rx="18" fill="#fffaf0"/><path d="M132 212 Q320 128 508 212Z" fill="#c83e3b"/><rect x="188" y="240" width="264" height="52" rx="10" fill="#bae6fd"/><rect x="286" y="176" width="68" height="40" rx="20" fill="#facc15"/><path d="M92 348 Q120 300 210 296 L300 296 Q355 262 430 296 L520 302 Q568 310 562 348 L548 368 L112 368Z" fill="#0f766e"/><circle cx="180" cy="368" r="30" fill="#111827"/><circle cx="180" cy="368" r="14" fill="#e5e7eb"/><circle cx="478" cy="368" r="30" fill="#111827"/><circle cx="478" cy="368" r="14" fill="#e5e7eb"/><text x="86" y="150" font-size="58" fill="#fff">♪</text><text x="528" y="178" font-size="46" fill="#fff">♫</text></g>`,sixties:`<g><circle cx="320" cy="205" r="105" fill="#facc15" opacity=".9"/><g fill="#f472b6"><circle cx="128" cy="150" r="34"/><circle cx="512" cy="140" r="38"/><circle cx="92" cy="282" r="28"/><circle cx="552" cy="292" r="30"/></g><g fill="#fff7cc"><circle cx="128" cy="150" r="14"/><circle cx="512" cy="140" r="16"/><circle cx="92" cy="282" r="12"/><circle cx="552" cy="292" r="13"/></g><path d="M150 348 Q155 258 250 250 L420 250 Q505 258 512 348 L498 372 L166 372Z" fill="#fffaf0"/><path d="M150 318 L512 318 L498 372 L166 372Z" fill="#8b5cf6"/><rect x="205" y="270" width="92" height="42" rx="10" fill="#bae6fd"/><rect x="318" y="270" width="92" height="42" rx="10" fill="#bae6fd"/><circle cx="225" cy="374" r="29" fill="#111827"/><circle cx="450" cy="374" r="29" fill="#111827"/></g>`,seventies:`<g><circle cx="320" cy="215" r="112" fill="#fde68a"/><path d="M208 215 h224 M222 255 h196 M248 292 h144" stroke="#ea580c" stroke-width="13"/><circle cx="320" cy="118" r="52" fill="#e5e7eb"/><path d="M268 118 h104 M320 66 v104 M284 82 l72 72 M356 82 l-72 72" stroke="#94a3b8" stroke-width="4"/><path d="M92 372 Q130 275 105 205 M548 372 Q512 275 538 205" stroke="#14532d" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M105 205 q-58-42-92-8 M105 205 q-8-66 42-82 M538 205 q58-42 92-8 M538 205 q8-66-42-82" stroke="#15803d" stroke-width="15" fill="none" stroke-linecap="round"/></g>`,eighties:`<g fill="#0b1226"><rect x="36" y="190" width="72" height="190"/><rect x="122" y="130" width="82" height="250"/><rect x="436" y="145" width="80" height="235"/><rect x="530" y="205" width="70" height="175"/></g><g fill="#fde68a"><rect x="58" y="220" width="14" height="14"/><rect x="150" y="168" width="14" height="14"/><rect x="464" y="185" width="14" height="14"/><rect x="552" y="238" width="14" height="14"/></g><rect x="190" y="238" width="260" height="150" rx="22" fill="#111827" stroke="#22d3ee" stroke-width="7"/><circle cx="262" cy="300" r="34" fill="none" stroke="#f472b6" stroke-width="9"/><circle cx="378" cy="300" r="34" fill="none" stroke="#f472b6" stroke-width="9"/><path d="M262 300 h116" stroke="#f472b6" stroke-width="9"/><rect x="232" y="352" width="176" height="18" rx="9" fill="#22d3ee"/></g>`,ocean:`<g><path d="M0 300 Q80 268 160 300 T320 300 T480 300 T640 300 V420 H0Z" fill="#0369a1" opacity=".82"/><path d="M0 348 Q90 318 180 348 T360 348 T540 348 T640 340 V420 H0Z" fill="#075985"/><path d="M278 300 L300 118 L340 118 L362 300Z" fill="#fffaf0"/><path d="M292 190 L348 190 L354 238 L286 238Z" fill="#dc2626"/><rect x="296" y="84" width="48" height="38" fill="#111827"/><circle cx="320" cy="103" r="14" fill="#fde68a"/><path d="M344 96 L560 42 L560 150Z" fill="#fef3c7" opacity=".45"/><path d="M92 338 L210 338 L182 374 L118 374Z" fill="#7c2d12"/><path d="M150 332 V252 L214 332Z" fill="#fff"/><path d="M142 332 V272 L92 332Z" fill="#fde68a"/></g>`};const scene=st==="ocean"?scenes.ocean:(scenes[d]||scenes.mix);return `<svg viewBox="0 0 640 420" role="img" aria-label="Beautiful cover artwork">${sky}${st==="ocean"?"":hills}${scene}</svg>`;}
+function coverVars(book){const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;const be=validHex(book.coverColor)?[book.coverColor,book.coverColor,book.coverColor]:BEAUTIFUL_COVERS[coverStyleOf(book)];
   return `--cv-bg:${th.bg};--cv-ink:${th.ink};--cv-accent:${th.accent};--cv-accent2:${th.accent2};--cv-badge:${th.badge};--cv-gold:${th.gold};--cv-pillink:${th.pillink}`}
 function keepsakeHTML(book,small){
   const zoom=book.photoZoom||120;
   return `<div class="keepsake ${small?"keepsake-sm":""}"><div class="kimg"><img src="${book.coverPhoto}" alt="Cover photo" style="transform:scale(${zoom/100})"></div></div>`;
 }
 function coverHTML(book,back){
-  const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;
+  const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;const be=validHex(book.coverColor)?[book.coverColor,book.coverColor,book.coverColor]:BEAUTIFUL_COVERS[coverStyleOf(book)];
   if(!back){
     const hero=book.coverPhoto
       ? keepsakeHTML(book,false)+`<div class="k-plaque">${esc(book.forName||"With Love")}</div>`
-      : `<div class="cov-motifbox">${motifSVG(th.motif,th)}</div>`;
-    return `<div class="cov-frame${book.coverStyle?" cover-"+book.coverStyle:""}"><div class="cov-border"></div>
+      : `<div class="cov-artbox">${coverArtSVG(book)}</div>`;
+    return `<div class="cov-frame${coverStyleOf(book)?" cover-"+coverStyleOf(book):""}${coverCustomClass(book)}" style="${coverCustomStyle(book)}"><div class="cov-border"></div>
       <div class="cov-pill">Extra-Large Print • Easy on the Eyes</div>
       <h2 class="cov-title">${esc(book.title)}</h2>
       <p class="cov-sub">${esc(book.subtitle)}</p>
@@ -1067,7 +1114,7 @@ function coverHTML(book,back){
   const bullets=["Extra-large, high-contrast print — gentle on tired eyes","A relaxing mix of puzzles, trivia and memory-lane moments","Every puzzle solved for you in the large-print answer key","Made for cosy afternoons, quiet mornings and good company"];
   const miniIdx=[0,1,2].map(k=>book.pages.findIndex((p,i)=>i>=k*2&&(p.type==="wordsearch"||p.type==="sudoku"||p.type==="maze"))).map(x=>x<0?0:x);
   const minis=book.pages.length?miniIdx.map(i=>miniPageHTML(book,i)).join(""):"";
-  return `<div class="cov-frame" style="align-items:stretch;text-align:left">
+  return `<div class="cov-frame${coverStyleOf(book)?" cover-"+coverStyleOf(book)+" cov-back":""}${coverCustomClass(book)}" style="align-items:stretch;text-align:left;${coverCustomStyle(book)}">
     <div class="cov-border"></div>
     ${book.coverPhoto?`<div style="position:absolute;top:0.55in;right:0.62in;z-index:2">${keepsakeHTML(book,true)}</div>`:""}
     <h2 class="back-head">Hours of Relaxing,<br>Easy-to-Read Fun</h2>
@@ -1151,7 +1198,7 @@ function wrapHTML(book){
   const spineText=book.totalPages>=80?`<div style="transform:rotate(90deg);white-space:nowrap;font-family:Georgia,serif;font-size:11pt">${esc(book.title)} · ${esc(book.publisher||"Golden Years Activity Studio")}</div>`:"";
   return `<div class="sheet" style="width:${W}in;height:${H}in;${coverVars(book)}">
     <div style="position:absolute;top:0.125in;left:0.125in;width:8.5in;height:11in">${coverHTML(book,true)}</div>
-    <div style="position:absolute;top:0.125in;left:${(0.125+8.5).toFixed(4)}in;width:${spineIn}in;height:11in;background:var(--cv-accent);color:var(--cv-pillink);display:flex;align-items:center;justify-content:center">${spineText}</div>
+    <div style="position:absolute;top:0.125in;left:${(0.125+8.5).toFixed(4)}in;width:${spineIn}in;height:11in;background:${validHex(book.coverColor)?book.coverColor:(BEAUTIFUL_COVERS[coverStyleOf(book)]?"linear-gradient(180deg,"+BEAUTIFUL_COVERS[coverStyleOf(book)].join(",")+")":"var(--cv-accent)")};color:#fff;display:flex;align-items:center;justify-content:center">${spineText}</div>
     <div style="position:absolute;top:0.125in;left:${(0.125+8.5+spineIn).toFixed(4)}in;width:8.5in;height:11in">${coverHTML(book,false)}</div>
   </div>`;
 }
@@ -1204,7 +1251,7 @@ function coverPreviewHTML(book,back,scale){
 function renderQuick(el){
   el.innerHTML=`<h2>Make a Book in 3 Easy Steps</h2><p class="sub">Tap, tap, done — a complete large-print activity book, ready to print or sell.</p>
   <div class="qs-step">Step 1 · Pick a theme</div>
-  <div class="theme-cards">${QS_THEMES.map(([k,ic,l])=>`<div class="tcard ${quickSel.decade===k?"sel":""}" data-qtheme="${k}"><span class="tic">${ic}</span><span class="tlab">${l}</span></div>`).join("")}</div>
+  <div class="theme-cards">${QS_THEMES.map(([k,ic,l])=>`<div class="tcard ${quickSel.decade===k?"sel":""}" data-qtheme="${k}"><span class="tart">${coverArtSVG({decade:k})}</span><span class="tic">${ic}</span><span class="tlab">${l}</span><span class="tdesc">${{mix:"Sunny garden cottage cover",fifties:"Diner, classic car & music",sixties:"Flower-power van & blooms",seventies:"Sunset, palms & disco shine",eighties:"Neon city & cassette vibes"}[k]||""}</span></div>`).join("")}</div>
   <div class="qs-step">Step 2 · Book size &amp; print size</div>
   <div class="pill-row">${[[50,"50 pages","Cosy booklet"],[100,"100 pages","Most popular"],[120,"120 pages","Big value book"]].map(([v,l,s])=>`<div class="pill ${quickSel.size===v?"sel":""}" data-qsize="${v}">${l}<small>${s}</small></div>`).join("")}</div>
   <div class="pill-row" style="margin-top:8px">${[20,24,28].map(v=>`<div class="pill ${quickSel.fontPt===v?"sel":""}" data-qfont="${v}">${v}pt<small>${v===20?"Large":v===24?"Extra large":"Jumbo print"}</small></div>`).join("")}</div>
@@ -1265,7 +1312,11 @@ function renderDesign(el){
   <label class="f">Cover theme</label>
   <div class="covthemes">${Object.entries(COVER_THEMES).map(([k,th])=>`<button type="button" class="covtheme ${cur.coverTheme===k?"sel":""}" data-covtheme="${k}"><span class="sw" style="display:block;background:linear-gradient(120deg,${th.bg} 0 45%,${th.accent} 45% 75%,${th.accent2} 75%)"></span><span class="nm">${th.name}</span></button>`).join("")}</div>
   <label class="f" style="margin-top:16px">✨ Beautiful Edition cover style</label>
-<div class="covthemes">${[["","Classic"],["garden","🌿 Garden"],["ocean","🌊 Ocean"],["sunset","🌅 Sunset"],["lavender","💜 Lavender"],["tea","🍵 Tea"],["navy","🌌 Navy"]].map(([k,nm])=>`<button type="button" class="covtheme ${(cur.coverStyle||"")===k?"sel":""}" data-covstyle="${k}"><span class="sw${k?" cover-"+k:""}" style="display:block${k?"":";background:#FFF6E9"}"></span><span class="nm">${nm}</span></button>`).join("")}</div>
+<div class="covthemes">${[["","Classic"],["garden","🌿 Garden"],["ocean","🌊 Ocean"],["sunset","🌅 Sunset"],["lavender","💜 Lavender"],["tea","🍵 Tea"],["navy","🌌 Navy"]].map(([k,nm])=>`<button type="button" class="covtheme ${coverStyleOf(cur)===k?"sel":""}" data-covstyle="${k}"><span class="sw${k?" cover-"+k:""}" style="display:block${k?"":";background:#FFF6E9"}"></span><span class="nm">${nm}</span></button>`).join("")}</div>
+<label class="f" style="margin-top:16px">🎨 Cover color — tap a color to apply it instantly</label>
+<div class="color-grid">${COMMON_COLORS.map(([nm,hx])=>`<button type="button" class="color-swatch${(cur.coverColor||"").toUpperCase()===hx?" sel":""}" data-covercolor="${hx}" title="${nm} ${hx}"><span class="cblock" style="background:${hx}">${(cur.coverColor||"").toUpperCase()===hx?"✓":""}</span><span class="cname">${nm}</span><span class="chex">${hx}</span></button>`).join("")}</div>
+<div class="anycolor"><label class="f" for="dColorPick">Any color</label><input type="color" id="dColorPick" value="${validHex(cur.coverColor)?cur.coverColor:"#14532d"}"><input type="text" id="dColorHex" value="${validHex(cur.coverColor)?cur.coverColor.toUpperCase():"#14532D"}" maxlength="7" spellcheck="false" aria-label="Hex color code"><button type="button" class="btn" id="dColorApply">Apply color</button><button type="button" class="btn" id="dColorClear">Use Beautiful style</button></div>
+<p class="sub">Selected color applies automatically to front cover, back cover, wrap spine and PNG. Choosing a cover theme or Beautiful style above clears the custom color.</p>
 <div class="grid2" style="margin-top:16px">
     ${field("Book title (on the cover)","",`id="dTitle"`)}
     ${field("Subtitle (on the cover)","",`id="dSubtitle"`)}
@@ -1285,8 +1336,11 @@ function renderDesign(el){
   const bind=(id,key)=>{const n=$(id);n.value=cur[key]||"";n.addEventListener("input",()=>{cur[key]=n.value;autosave();chipUpdate()});
     n.addEventListener("change",()=>render())};
   bind("#dTitle","title");bind("#dSubtitle","subtitle");bind("#dFor","forName");bind("#dPub","publisher");
-  el.querySelectorAll("[data-covtheme]").forEach(b=>b.onclick=()=>{cur.coverTheme=b.dataset.covtheme;autosave();render()});
-el.querySelectorAll("[data-covstyle]").forEach(b=>b.onclick=()=>{cur.coverStyle=b.dataset.covstyle;autosave();render()});
+  el.querySelectorAll("[data-covtheme]").forEach(b=>b.onclick=()=>{cur.coverTheme=b.dataset.covtheme;cur.coverStyle="";cur.coverColor="";autosave();render();toast("Cover theme color applied.")});
+el.querySelectorAll("[data-covstyle]").forEach(b=>b.onclick=()=>{cur.coverStyle=b.dataset.covstyle;cur.coverColor="";autosave();render();toast("Beautiful Edition cover style applied.")});
+el.querySelectorAll("[data-covercolor]").forEach(b=>b.onclick=()=>{cur.coverColor=b.dataset.covercolor;autosave();render();toast("Cover color "+b.dataset.covercolor+" applied.")});
+const applyCustomColor=v=>{let hx=String(v||"").trim();if(hx&&hx[0]!=="#")hx="#"+hx;if(!validHex(hx)){toast("Please enter a hex color like #2563EB.");return;}cur.coverColor=hx.toUpperCase();autosave();render();toast("Cover color "+cur.coverColor+" applied.")};
+const cp=$("#dColorPick"),ch=$("#dColorHex");if(cp)cp.addEventListener("input",()=>{ch.value=cp.value.toUpperCase();cur.coverColor=cp.value.toUpperCase();document.querySelectorAll(".cov-frame").forEach(f=>f.style.background=cur.coverColor);});if(cp)cp.addEventListener("change",()=>applyCustomColor(cp.value));if(ch)ch.addEventListener("change",()=>applyCustomColor(ch.value));const ca=$("#dColorApply");if(ca)ca.onclick=()=>applyCustomColor(ch.value);const cc=$("#dColorClear");if(cc)cc.onclick=()=>{cur.coverColor="";if(!cur.coverStyle)cur.coverStyle=coverStyleOf(cur);autosave();render();toast("Beautiful Edition style restored.")};
   $("#dPhotoBtn").onclick=()=>$("#dPhotoFile").click();
   $("#dPhotoFile").onchange=e=>{if(e.target.files&&e.target.files[0])setCoverPhoto(e.target.files[0])};
   const rm=$("#dPhotoRm");if(rm)rm.onclick=()=>{cur.coverPhoto="";autosave();render()};
@@ -1296,18 +1350,18 @@ el.querySelectorAll("[data-covstyle]").forEach(b=>b.onclick=()=>{cur.coverStyle=
   $("#dWrap").onclick=()=>printWrap();
 }
 function coverPNG(book){
-  const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;
+  const th=COVER_THEMES[book.coverTheme]||COVER_THEMES.sunroom;const be=validHex(book.coverColor)?[book.coverColor,book.coverColor,book.coverColor]:BEAUTIFUL_COVERS[coverStyleOf(book)];
   /* m10 fix: render at 300 DPI (2550×3300 for 8.5×11in) — the drawing code
      below works in 150-DPI coordinates, so scale the context ×2 */
   const cv=document.createElement("canvas");cv.width=2550;cv.height=3300;const x=cv.getContext("2d");
   x.scale(2,2);
-  x.fillStyle=th.bg;x.fillRect(0,0,1275,1650);
-  x.strokeStyle=th.accent;x.lineWidth=6;x.strokeRect(42,42,1191,1566);
+  if(be){const g=x.createLinearGradient(0,0,1275,1650);g.addColorStop(0,be[0]);g.addColorStop(0.55,be[1]);g.addColorStop(1,be[2]);x.fillStyle=g;}else{x.fillStyle=th.bg;}x.fillRect(0,0,1275,1650);if(be){x.fillStyle="rgba(255,247,204,.9)";x.beginPath();x.arc(1040,250,92,0,7);x.fill();x.fillStyle="rgba(5,46,22,.38)";x.beginPath();x.ellipse(210,1580,620,250,0,0,7);x.fill();x.beginPath();x.ellipse(1080,1620,620,280,0,0,7);x.fill();}
+  x.strokeStyle=be?"#c9a86a":th.accent;x.lineWidth=6;x.strokeRect(42,42,1191,1566);
   x.strokeStyle=th.accent2;x.lineWidth=2;x.strokeRect(60,60,1155,1530);
   x.fillStyle=th.accent;x.beginPath();x.roundRect(238,86,799,58,29);x.fill();
   x.fillStyle=th.pillink;x.font="800 25px system-ui";x.textAlign="center";x.fillText("EXTRA-LARGE PRINT • EASY ON THE EYES",637,124);
-  x.fillStyle=th.ink;x.font="700 74px Georgia";wrapTextC(x,book.title,637,290,1060,86);
-  x.font="400 30px system-ui";x.fillStyle=th.ink;wrapTextC(x,book.subtitle,637,470,1000,42);
+  x.fillStyle=be&&isDarkHex(be[0])?"#ffffff":th.ink;x.shadowColor=be?"rgba(0,0,0,.45)":"transparent";x.shadowBlur=be?14:0;x.font="700 74px Georgia";wrapTextC(x,book.title,637,290,1060,86);
+  x.font="400 30px system-ui";x.fillStyle=be&&isDarkHex(be[0])?"#ffffff":th.ink;wrapTextC(x,book.subtitle,637,470,1000,42);
   const finish=()=>{ /* seal + for-line */
     x.fillStyle=th.badge;x.beginPath();x.arc(1062,1330,118,0,7);x.fill();
     x.strokeStyle="rgba(255,255,255,.8)";x.lineWidth=4;x.beginPath();x.arc(1062,1330,110,0,7);x.stroke();
@@ -1327,8 +1381,8 @@ function coverPNG(book){
       finish()};
     img.onerror=finish;img.src=book.coverPhoto;}
   else{ /* simple motif block */
-    x.fillStyle=th.accent;x.globalAlpha=.18;x.fillRect(387,620,500,420);x.globalAlpha=1;
-    x.fillStyle=th.accent2;x.font="700 44px Georgia";x.fillText("✿",637,850);finish();}
+    x.save();x.beginPath();x.roundRect(337,590,600,450,28);x.clip();const ag=x.createLinearGradient(0,590,0,1040);const ac=be||[th.accent,th.accent2,th.bg];ag.addColorStop(0,ac[0]);ag.addColorStop(.55,ac[1]);ag.addColorStop(1,ac[2]);x.fillStyle=ag;x.fillRect(337,590,600,450);x.fillStyle="#fff7cc";x.beginPath();x.arc(830,680,52,0,7);x.fill();x.fillStyle="rgba(20,83,45,.55)";x.beginPath();x.ellipse(520,1030,430,190,0,0,7);x.fill();x.fillStyle="rgba(5,46,22,.65)";x.beginPath();x.ellipse(860,1060,430,210,0,0,7);x.fill();x.fillStyle="#166534";x.beginPath();x.arc(455,800,78,0,7);x.fill();x.fillStyle="#78350f";x.fillRect(446,850,18,110);x.fillStyle="#fffaf0";x.fillRect(565,800,190,130);x.fillStyle="#7c2d12";x.beginPath();x.moveTo(545,805);x.lineTo(660,715);x.lineTo(775,805);x.closePath();x.fill();x.fillStyle="#78350f";x.fillRect(635,855,52,75);x.fillStyle="#fde68a";x.fillRect(590,830,38,38);x.fillRect(700,830,38,38);x.fillStyle="#f472b6";[420,500,800,870].forEach(px=>{x.beginPath();x.arc(px,985,16,0,7);x.fill();});x.restore();x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=5;x.beginPath();x.roundRect(337,590,600,450,28);x.stroke();
+    finish();}
 }
 function wrapTextC(x,text,cx,y,maxW,lh){const words=String(text).split(/\s+/);let line="",yy=y;
   for(const w of words){const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){x.fillText(line,cx,yy);yy+=lh;line=w}else line=t}
@@ -1340,7 +1394,7 @@ function standaloneBookHTML(){
 const beautifulStyle=document.querySelector("#beautiful-edition")?document.querySelector("#beautiful-edition").textContent:"";
   const mob=/Android|iPhone|iPad/i.test(navigator.userAgent||"");
   const how=mob?`tap the browser menu <b>⋮</b> → <b>Share</b> → <b>Print</b> → <b>Save as PDF</b>`:`click the green button below (or press <b>Ctrl/Cmd + P</b>) and choose <b>Save as PDF</b>`;
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.title)}</title><style>${mainStyle}</style><style>${beautifulStyle}</style><style>${pageStyle}</style><style>#printRoot{display:block}.savebar{position:sticky;top:0;z-index:9;background:#1B2E26;color:#FDF8F0;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55}.savebar b{color:#fff}.savebar button{display:block;margin-top:10px;background:#2F9E44;color:#fff;border:none;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}@media print{.savebar{display:none}#printRoot .sheet{zoom:1!important}}</style></head><body><div class="savebar">📄 <b>Your book is ready.</b> To save it as a PDF: ${how}. Paper: ${settings.paper==="a4"?"A4":"Letter"} · Margins: None · Tick “Background graphics” for the colour edition.<button type="button" onclick="window.print()">🖨 Print / Save as PDF</button></div><div id="printRoot" class="${settings.inkSaver?"ink-saver":""}">${$("#printRoot").innerHTML}</div><script>(function(){function fit(){var w=window.innerWidth||816;document.querySelectorAll("#printRoot .sheet").forEach(function(s){var sw=s.offsetWidth||816;s.style.zoom=Math.min(1,w/sw)})}window.addEventListener("resize",fit);fit()})();<\/script></body></html>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.title)}</title><style>${mainStyle}</style><style>${beautifulStyle}</style><style>${pageStyle}</style><style>#printRoot{display:block}.savebar{position:sticky;top:0;z-index:9;background:#1B2E26;color:#FDF8F0;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55}.savebar b{color:#fff}.savebar button{display:block;margin-top:10px;background:#2F9E44;color:#fff;border:none;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}@media print{.savebar{display:none}#printRoot .sheet{zoom:1!important}}</style></head><body><div class="savebar">📄 <b>Your book is ready.</b> To save it as a PDF: ${how}. Paper: ${settings.paper==="a4"?"A4":"Letter"} · Margins: None · Tick “Background graphics” for the colour edition.<button type="button" class="backbtn" onclick="if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}else if(history.length>1){history.back();}else{location.href='https://klankhan451-source.github.io/snr-studio-m6t2/';}">← Back to Studio</button> <button type="button" onclick="window.print()">🖨 Print / Save as PDF</button></div><div id="printRoot" class="${settings.inkSaver?"ink-saver":""}">${$("#printRoot").innerHTML}</div><script>(function(){function fit(){var w=window.innerWidth||816;document.querySelectorAll("#printRoot .sheet").forEach(function(s){var sw=s.offsetWidth||816;s.style.zoom=Math.min(1,w/sw)})}window.addEventListener("resize",fit);fit()})();<\/script></body></html>`;
 }
 function setPageStyle(wrap,book){
   const sz=settings.paper==="a4"?{name:"A4",w:"210mm",h:"297mm"}:{name:"letter",w:"8.5in",h:"11in"};
