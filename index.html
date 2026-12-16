@@ -542,7 +542,7 @@ function genNumberSearch(r,bank,easy,opts){
   const size=opts.size||(easy?9:11), n=opts.count||(easy?5:7);
   /* several events can share one year: group by digit-string so a grid never
      places the same digits twice; the label is picked at random per year */
-  const byDigits={};for(const [d,lab] of bank.numbers){(byDigits[d]=byDigits[d]||[]).push(lab)}
+  const byDigits={};for(const [d,lab] of bank.numbers.filter(e=>/^(19|20)\d\d$/.test(e[0]))){(byDigits[d]=byDigits[d]||[]).push(lab)}
   let digitPool=Object.keys(byDigits);
   if(opts.used){const fresh=digitPool.filter(d=>!opts.used.has(d));if(fresh.length>=n)digitPool=fresh;else{opts.used.clear();if(opts.subj)opts.subj.exhausted.add("numbers")}}
   /* least-used subjects first: a year whose labels are all fresh subjects wins;
